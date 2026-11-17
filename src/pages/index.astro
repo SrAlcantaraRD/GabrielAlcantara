@@ -181,7 +181,7 @@ const jsonLd = [
     <ol id="home-section-career" class="career">
       {
         companies.map((company, i3) => (
-          <li id={`home-career-li-${i3}`} class={`career-item accent-${company.accent}`}>
+          <li id={`home-career-li-${i3}`} class={`career-item accent-edge accent-${company.accent}`}>
             <div id={`home-career-head-${i3}`} class="career-head">
               <span id={`home-career-head-name-${i3}`} class="career-name">{company.name}</span>
               <span id={`home-career-head-span-${i3}`} class="career-span">
@@ -387,10 +387,9 @@ const jsonLd = [
   .career-item {
     display: grid;
     gap: 0.25rem;
-    padding: 1.1rem 0.1rem;
+    padding-block: 1.1rem;
+    padding-inline: 1.15rem 0.1rem;
     border-bottom: 1px solid var(--color-border-subtle);
-    border-inline-start: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
-    padding-inline-start: 1rem;
   }
 
   .career-head {

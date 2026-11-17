@@ -72,7 +72,7 @@ const groups: Group[] = COMPANIES.map((company) => {
 
         <ol id={`role-trajectory-positions-${i}`} class="positions">
           {group.positions.map(({ position, projects }, i2) => (
-            <li id={`role-trajectory-positions-li-${i}-${i}-${i}-${i2}`} class:list={["position", `accent-${position.accent}`]}>
+            <li id={`role-trajectory-positions-li-${i}-${i}-${i}-${i2}`} class:list={["position", "accent-edge", `accent-${position.accent}`]}>
               <div id={`role-trajectory-positions-position-top-${i}-${i}-${i}-${i2}`} class="position-top">
                 <h4 id={`role-trajectory-position-top-title-${i}-${i}-${i}-${i2}`} class="position-title">{position.title}</h4>
                 <span id={`role-trajectory-position-top-dates-${i}-${i}-${i}-${i2}`} class="position-dates">
@@ -312,7 +312,6 @@ const groups: Group[] = COMPANIES.map((company) => {
   }
 
   .position {
-    position: relative;
     padding: 1.15rem 1.25rem 1.25rem 1.55rem;
     border: 1px solid var(--color-border);
     border-inline-start: none;
@@ -321,19 +320,6 @@ const groups: Group[] = COMPANIES.map((company) => {
     transition:
       border-color 160ms ease,
       background 160ms ease;
-  }
-
-  .position::before {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    inline-size: 5px;
-    background: linear-gradient(
-      to bottom,
-      var(--accent) 0%,
-      color-mix(in srgb, var(--accent) 35%, transparent) 100%
-    );
   }
 
   .position:hover {

@@ -380,6 +380,25 @@ svg {
 	--accent-tint: var(--color-terracotta-tint);
 }
 
+/* The accent rule down a card: full colour at the top, its 35% ghost at the
+   bottom. Shared by the experience cards and the home's career rows. */
+.accent-edge {
+	position: relative;
+}
+
+.accent-edge::before {
+	content: "";
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	inline-size: 5px;
+	background: linear-gradient(
+		to bottom,
+		var(--accent) 0%,
+		color-mix(in srgb, var(--accent) 35%, transparent) 100%
+	);
+}
+
 /* Page furniture */
 .page-head {
 	display: grid;
