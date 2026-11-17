@@ -23,6 +23,8 @@
 	--color-sage-tint: light-dark(#eff4f0, #1d2a21);
 	--color-terracotta: light-dark(#9e4e36, #e0a08a);
 	--color-terracotta-tint: light-dark(#f8efea, #2e211c);
+	--color-amber: light-dark(#8f6513, #e3b567);
+	--color-amber-tint: light-dark(#f7f1e4, #2c2519);
 	--color-available: light-dark(#059669, #34d399);
 	--color-selection: light-dark(#eae3d5, #3b342b);
 	--shadow-color: light-dark(rgb(26 26 26 / 0.1), rgb(0 0 0 / 0.32));
@@ -378,6 +380,11 @@ svg {
 .accent-terracotta {
 	--accent: var(--color-terracotta);
 	--accent-tint: var(--color-terracotta-tint);
+}
+
+.accent-amber {
+	--accent: var(--color-amber);
+	--accent-tint: var(--color-amber-tint);
 }
 
 /* The accent rule down a card: full colour at the top, its 35% ghost at the

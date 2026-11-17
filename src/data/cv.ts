@@ -38,7 +38,7 @@ export type Domain =
 	| "logistics"
 	| "agrifood";
 
-export type Accent = "cobalt" | "sage" | "terracotta";
+export type Accent = "cobalt" | "sage" | "terracotta" | "amber";
 
 export interface Company {
 	id: string;
@@ -171,7 +171,7 @@ export const COMPANIES: Company[] = [
 		id: "pachanga",
 		name: "Pachanga Community",
 		short: "pachanga",
-		accent: "sage",
+		accent: "amber",
 	},
 ];
 
