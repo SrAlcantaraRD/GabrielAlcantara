@@ -166,6 +166,9 @@ const contactHref = localized ? "#contacto" : "/contact/";
     const hash = window.location.hash;
     const onHome = path === homePath;
     const current = onHome ? undefined : sectionOf(path);
+    // On a detail page the item is the page itself; on the home it marks the
+    // section you are in, and its link now goes to the page that owns it.
+    const marker = onHome ? "location" : "page";
 
     for (const link of navLinks()) {
       // The server href is the home anchor; it is restored here because the
@@ -183,7 +186,7 @@ const contactHref = localized ? "#contacto" : "/contact/";
       const page = onHome && active ? link.dataset.page : undefined;
       link.href = page ?? anchor;
       link.classList.toggle("is-active", active);
-      if (active) link.setAttribute("aria-current", "page");
+      if (active) link.setAttribute("aria-current", marker);
       else link.removeAttribute("aria-current");
     }
   }
@@ -256,7 +259,8 @@ const contactHref = localized ? "#contacto" : "/contact/";
       ).hash;
       const active = candidateHash === targetUrl.hash;
       candidate.classList.toggle("is-active", active);
-      if (active) candidate.setAttribute("aria-current", "page");
+      // A same-page anchor marks a spot in this page, not a page.
+      if (active) candidate.setAttribute("aria-current", "location");
       else candidate.removeAttribute("aria-current");
     }
   }

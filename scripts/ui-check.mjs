@@ -288,9 +288,11 @@ async function saveFrame(page, name) {
 async function checkPersistentChrome(page, viewport) {
 	const label = `${viewport.name}/persistencia`;
 	const desktop = viewport.name === "desktop";
+	// The home marks a location (`aria-current="location"`); a detail page marks
+	// the page itself. Both are "the active item", so the selector takes either.
 	const activeSelector = desktop
-		? ".site-nav a[aria-current='page']"
-		: ".mobile-menu a[data-nav-key][aria-current='page']";
+		? ".site-nav a[aria-current]"
+		: ".mobile-menu a[data-nav-key][aria-current]";
 	const errors = [];
 	page.on("pageerror", (error) => errors.push(error.message));
 	page.on("console", (message) => {
@@ -326,6 +328,12 @@ async function checkPersistentChrome(page, viewport) {
 				items[3].startsWith("DDD")
 			);
 		});
+	const activeMarker = () =>
+		page.evaluate(
+			(selector) =>
+				document.querySelector(selector)?.getAttribute("aria-current") ?? "",
+			activeSelector,
+		);
 	const activeLabel = () =>
 		page.evaluate(
 			(selector) =>
@@ -455,7 +463,11 @@ async function checkPersistentChrome(page, viewport) {
 		anchor.section > anchor.header && anchor.section <= anchor.header + 40,
 		JSON.stringify(anchor),
 	);
-	check(`${label} · sección activa tras el scroll`, anchor.active === "page");
+	check(
+		`${label} · sección activa tras el scroll`,
+		anchor.active === "location",
+		String(anchor.active),
+	);
 	if (!desktop) {
 		check(
 			`${label} · menú móvil se cierra al saltar`,
@@ -494,6 +506,11 @@ async function checkPersistentChrome(page, viewport) {
 	await waitCrumbs(["Inicio", "Blog"]);
 	await waitActive("Blog");
 	check(`${label} · blog activo`, (await activeLabel()) === "Blog");
+	check(
+		`${label} · en una página el ítem anuncia la página`,
+		(await activeMarker()) === "page",
+		await activeMarker(),
+	);
 	check(
 		`${label} · migas de blog`,
 		JSON.stringify(await crumbLabels()) === JSON.stringify(["Inicio", "Blog"]),
