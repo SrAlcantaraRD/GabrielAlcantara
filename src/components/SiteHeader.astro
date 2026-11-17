@@ -36,6 +36,9 @@ const localized = locale !== "es";
 const currentSection = sectionFromPath(pathname);
 const active = (item: (typeof items)[number]) =>
 	item.section === currentSection;
+/** The page a section owns, where that page exists in this locale. */
+const pageFor = (item: (typeof items)[number]) =>
+	localized || !item.section ? undefined : SECTION_PATHS[item.section];
 
 const cvHref = localized ? "#cv" : "/cv/";
 const contactHref = localized ? "#contacto" : "/contact/";
@@ -62,6 +65,8 @@ const contactHref = localized ? "#contacto" : "/contact/";
             class:list={["nav-link", { "is-active": active(item) }]}
             aria-current={active(item) ? "page" : undefined}
             data-nav-key={item.key}
+            data-href={item.href}
+            data-page={pageFor(item)}
           >
             {item.label}
           </a>
@@ -98,6 +103,8 @@ const contactHref = localized ? "#contacto" : "/contact/";
                     class:list={{ "is-active": active(item) }}
                     aria-current={active(item) ? "page" : undefined}
                     data-nav-key={item.key}
+                    data-href={item.href}
+                    data-page={pageFor(item)}
                   >
                     {item.label}
                   </a>
@@ -161,12 +168,20 @@ const contactHref = localized ? "#contacto" : "/contact/";
     const current = onHome ? undefined : sectionOf(path);
 
     for (const link of navLinks()) {
-      const target = new URL(link.href, window.location.origin);
+      // The server href is the home anchor; it is restored here because the
+      // element below may have been pointed at the section's page.
+      const anchor = link.dataset.href ?? link.href;
+      const target = new URL(anchor, window.location.origin);
       // On the home the nav scrolls, so the hash marks the active section;
       // on a detail page the section that owns the path stays highlighted.
       const active = onHome
         ? target.hash !== "" && target.hash === hash
         : link.dataset.navKey === current;
+      // Already scrolled into that section on the home: the item points at the
+      // page the section owns, so the next tap goes one level deeper instead of
+      // nowhere. On the page itself it keeps going home.
+      const page = onHome && active ? link.dataset.page : undefined;
+      link.href = page ?? anchor;
       link.classList.toggle("is-active", active);
       if (active) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -235,7 +250,10 @@ const contactHref = localized ? "#contacto" : "/contact/";
     if (!staysOnPage) return;
 
     for (const candidate of navLinks()) {
-      const candidateHash = new URL(candidate.href, window.location.origin).hash;
+      const candidateHash = new URL(
+        candidate.dataset.href ?? candidate.href,
+        window.location.origin,
+      ).hash;
       const active = candidateHash === targetUrl.hash;
       candidate.classList.toggle("is-active", active);
       if (active) candidate.setAttribute("aria-current", "page");
