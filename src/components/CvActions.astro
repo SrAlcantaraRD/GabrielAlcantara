@@ -1,0 +1,175 @@
+---
+/**
+ * The two actions every CV page offers: save it as a PDF and copy it as text.
+ *
+ * The PDF is the page itself, printed: the note tells the reader to choose
+ * "Save as PDF", and the file name is swapped into `document.title` while the
+ * dialog is open because that is the name the browser proposes.
+ *
+ * The copy action follows the Invoker Commands pattern: the button names its
+ * source with `command` + `commandfor`, and one capture-phase listener on the
+ * document serves every CV page across client-side navigations.
+ */
+interface Props {
+	/** Exact plain-text document written to the clipboard. */
+	text: string;
+	note: string;
+	/** Name the browser proposes when saving the printed PDF. */
+	fileName: string;
+}
+
+const { text, note, fileName } = Astro.props;
+---
+
+<div id="cv-actions" class="actions no-print">
+  <button
+    id="cv-actions-print"
+    class="btn"
+    type="button"
+    data-print-cv
+    data-file-name={fileName}
+  >Descargar CV en PDF</button>
+  <span id="cv-actions-copy" class="cv-copy">
+    <button
+      id="cv-actions-copy-button"
+      class="btn btn--ghost"
+      type="button"
+      command="--copy"
+      commandfor="cv-actions-source"
+    >Copiar CV</button>
+    <span id="cv-actions-copy-status" class="cv-copy-status" role="status"></span>
+  </span>
+  <slot />
+</div>
+<pre id="cv-actions-source" hidden>{text}</pre>
+<p id="cv-actions-note" class="cv-actions-note no-print">{note}</p>
+
+<script>
+  const bound = "__cvActionsBound";
+
+  type CommandEventLike = Event & {
+    command?: string;
+    source?: Element | null;
+  };
+
+  const timers = new WeakMap<HTMLElement, number>();
+  let lastMessage = "";
+
+  /**
+   * One element carries the feedback for both audiences: the bubble is visible
+   * and is the live region, so a sighted reader and a screen reader get the
+   * same "Copiado" or "No se pudo copiar".
+   */
+  function report(button: HTMLButtonElement, ok: boolean) {
+    const status = button.nextElementSibling;
+    if (!(status instanceof HTMLElement)) return;
+
+    clearTimeout(timers.get(button));
+
+    let message = ok ? "Copiado" : "No se pudo copiar";
+    // VoiceOver skips a message identical to the previous one from the same
+    // region; the no-break space makes it different without being read out.
+    if (message === lastMessage) message += "\u00A0";
+    lastMessage = message;
+
+    status.textContent = message;
+    timers.set(
+      button,
+      window.setTimeout(() => {
+        status.textContent = "";
+      }, 2400),
+    );
+  }
+
+  async function copy(button: HTMLButtonElement) {
+    const id = button.getAttribute("commandfor");
+    // The source is a hidden <pre>: textContent keeps the document exactly as
+    // authored, indentation and blank lines included.
+    const text = (document.getElementById(id ?? "")?.textContent ?? "").trim();
+    if (!text) return;
+
+    try {
+      await navigator.clipboard.writeText(text);
+      report(button, true);
+    } catch {
+      report(button, false);
+    }
+  }
+
+  function printCv(button: HTMLElement) {
+    const previous = document.title;
+    if (button.dataset.fileName) document.title = button.dataset.fileName;
+    try {
+      window.print();
+    } finally {
+      document.title = previous;
+    }
+  }
+
+  function bind() {
+    if ((window as unknown as Record<string, boolean>)[bound]) return;
+    (window as unknown as Record<string, boolean>)[bound] = true;
+
+    // `command` does not bubble: it is caught in the capture phase.
+    document.addEventListener(
+      "command",
+      (event) => {
+        const detail = event as CommandEventLike;
+        if (!detail.command?.startsWith("--copy")) return;
+        const button = detail.source;
+        if (button instanceof HTMLButtonElement) void copy(button);
+      },
+      true,
+    );
+
+    // Older browsers have no Invoker Commands: the same button, wired by hand.
+    // Only one path is registered, so a click never copies twice.
+    if (!("CommandEvent" in window)) {
+      document.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const button = target.closest<HTMLButtonElement>(
+          'button[command^="--copy"]',
+        );
+        if (button) void copy(button);
+      });
+    }
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest<HTMLElement>("[data-print-cv]");
+      if (button) printCv(button);
+    });
+  }
+
+  bind();
+</script>
+
+<style>
+  .cv-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cv-copy-status {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    color: var(--color-sage);
+    opacity: 0;
+    transition: opacity 140ms ease;
+  }
+
+  .cv-copy-status:not(:empty) {
+    opacity: 1;
+  }
+
+  .cv-actions-note {
+    max-inline-size: 40rem;
+    font-size: 0.6875rem;
+    line-height: 1.6;
+    color: var(--color-ink-faint);
+  }
+</style>

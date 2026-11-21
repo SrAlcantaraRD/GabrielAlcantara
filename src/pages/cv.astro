@@ -1,8 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CvActions from "../components/CvActions.astro";
 import PreviewTerm from "../components/PreviewTerm.astro";
 import {
 	COMPANIES,
+	CV_LEDE,
+	CV_SPECIALTIES,
 	EDUCATION,
 	POSITION_VIEWS,
 	STACK_GROUPS,
@@ -12,10 +15,12 @@ import { PROJECT_CASES } from "../data/projects";
 import { PREVIEW_BY_STACK_LABEL } from "../data/previews";
 import { SITE } from "../data/site";
 import { durationLabel, spanLabel } from "../lib/period";
+import { technicalCvText } from "../lib/cv-text";
 
 const positions = [...POSITION_VIEWS].sort((a, b) => b.startMonth - a.startMonth);
 const highlights = PROJECT_CASES.slice(0, 4);
 const currentYear = new Date().getFullYear();
+const plainText = technicalCvText();
 
 const jsonLd = [
 	{
@@ -45,11 +50,7 @@ const jsonLd = [
         <p id="cv-identity-eyebrow" class="eyebrow">Currículum · actualizado {currentYear}</p>
         <h1 id="cv-identity-name" class="cv-name">Gabriel Alcántara</h1>
         <p id="cv-identity-role" class="cv-role">Arquitecto de software · Software Engineer</p>
-        <p id="cv-identity-lede" class="cv-lede">
-          Arquitecto de software y Software Engineer con experiencia en sistemas
-          distribuidos, arquitectura orientada a eventos, backend, frontend, móvil,
-          automatización industrial y liderazgo técnico.
-        </p>
+        <p id="cv-identity-lede" class="cv-lede">{CV_LEDE}</p>
       </div>
       <div id="cv-head-contact" class="cv-contact">
         <a id="cv-contact-a" href={`mailto:${SITE.email}`}>{SITE.email}</a>
@@ -59,28 +60,23 @@ const jsonLd = [
         ))}
         <span id="cv-contact-range" class="cv-range">{YEAR_LABEL}</span>
       </div>
-      <div id="cv-head-actions" class="actions no-print">
-        <button class="btn" type="button" id="cv-print">Descargar CV en PDF</button>
-        <a id="cv-actions-btn" class="btn btn--ghost" href="/experience/">Ver trayectoria con proyectos</a>
+      <CvActions
+        text={plainText}
+        fileName="Gabriel-Alcantara-CV"
+        note="«Descargar» abre el diálogo de impresión del navegador: elige «Guardar como PDF». «Copiar» guarda esta misma versión en texto plano, lista para pegar en una oferta o en un ATS. ¿Un CV más breve para selección? Está en la versión para RRHH."
+      >
+        <a id="cv-head-actions-hr" class="btn btn--ghost" href="/cv-rrhh/">Versión para RRHH</a>
+        <a id="cv-actions-btn" class="btn btn--link" href="/experience/">Ver trayectoria</a>
         <a id="cv-actions-btn-2" class="btn btn--link" href="/contact/">Contactar</a>
-      </div>
-      <p id="cv-head-print-note" class="print-note no-print">
-        El botón abre el diálogo de impresión del navegador: elige «Guardar como PDF».
-        Esta página es la versión completa; el PDF es una alternativa.
-      </p>
+      </CvActions>
     </header>
 
     <section id="cv-print-section" class="print-section" aria-labelledby="cv-especialidades">
       <h2 class="section-title" id="cv-especialidades">Especialidades</h2>
       <ul id="cv-print-section-specialty-list" class="specialty-list">
-        <li id="cv-specialty-list-li">Solutions Architecture</li>
-        <li id="cv-specialty-list-li-2">Distributed systems</li>
-        <li id="cv-specialty-list-li-3">Event-driven architecture</li>
-        <li id="cv-specialty-list-li-4">Domain-driven design</li>
-        <li id="cv-specialty-list-li-5">Backend engineering</li>
-        <li id="cv-specialty-list-li-6">Industrial automation</li>
-        <li id="cv-specialty-list-li-7">Technical leadership</li>
-        <li id="cv-specialty-list-li-8">CI/CD and engineering practices</li>
+        {CV_SPECIALTIES.map((specialty, i) => (
+          <li id={`cv-specialty-list-li-${i}`}>{specialty}</li>
+        ))}
       </ul>
     </section>
 
@@ -245,18 +241,6 @@ const jsonLd = [
   </article>
 </Layout>
 
-<script>
-  function bindPrint() {
-    const button = document.querySelector<HTMLButtonElement>("#cv-print");
-    if (!button || button.dataset.bound === "true") return;
-    button.dataset.bound = "true";
-    button.addEventListener("click", () => window.print());
-  }
-
-  bindPrint();
-  document.addEventListener("astro:page-load", bindPrint);
-</script>
-
 <style>
   .cv {
     display: grid;
@@ -316,13 +300,6 @@ const jsonLd = [
   }
 
   .cv-range {
-    color: var(--color-ink-faint);
-  }
-
-  .print-note {
-    max-inline-size: 40rem;
-    font-size: 0.6875rem;
-    line-height: 1.6;
     color: var(--color-ink-faint);
   }
 

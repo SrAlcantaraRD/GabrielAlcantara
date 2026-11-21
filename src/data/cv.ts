@@ -983,6 +983,25 @@ export const MONTH_RANGE = {
 /** Server-rendered label for the whole timeline. */
 export const YEAR_LABEL = `${monthLabel(MONTH_RANGE.from)} — ${monthLabel(MONTH_RANGE.to - 1)}`;
 
+/**
+ * The CV lede and its specialty chips. They live here, not in the page, because
+ * the plain-text copy of the CV reads the same two values: the page and the
+ * clipboard cannot say different things.
+ */
+export const CV_LEDE =
+	"Arquitecto de software y Software Engineer con experiencia en sistemas distribuidos, arquitectura orientada a eventos, backend, frontend, móvil, automatización industrial y liderazgo técnico.";
+
+export const CV_SPECIALTIES: string[] = [
+	"Solutions Architecture",
+	"Distributed systems",
+	"Event-driven architecture",
+	"Domain-driven design",
+	"Backend engineering",
+	"Industrial automation",
+	"Technical leadership",
+	"CI/CD and engineering practices",
+];
+
 export const STACK_GROUPS: { label: string; items: string[] }[] = [
 	{
 		label: "front",
