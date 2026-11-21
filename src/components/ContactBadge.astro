@@ -1,0 +1,175 @@
+---
+/**
+ * The rotating contact badge: the reference's "¿Te gusta lo que ves? Hablemos"
+ * disc, in sage, pinned to the bottom corner while there is page left to read.
+ *
+ * The ring is SVG text on a circular path, so it rotates with one CSS
+ * animation and needs no script to read; the link is a plain `mailto:`. It is
+ * hidden on phones (it would sit on the content) and over the footer, which
+ * already carries the giant email. `prefers-reduced-motion` stops the spin.
+ */
+import { SITE } from "../data/site";
+import type { Locale } from "../i18n/routing";
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
+
+interface Props {
+	lang?: Locale;
+}
+
+const { lang } = Astro.props;
+const locale = lang ?? getLangFromUrl(Astro.url);
+const t = useTranslations(locale);
+
+/** Path length in viewBox units: 2π × 52, the radius the ring text follows. */
+const RING = 327;
+
+const phrase = t("contactBadge");
+const ring = `${phrase} · ${phrase} · `;
+---
+
+<a
+	id="contact-badge"
+	class="contact-badge"
+	href={`mailto:${SITE.email}`}
+	aria-label={`${phrase} · ${SITE.email}`}
+>
+	<svg
+		id="contact-badge-ring"
+		class="contact-badge-ring"
+		viewBox="0 0 140 140"
+		aria-hidden="true"
+		focusable="false"
+	>
+		<defs id="contact-badge-defs">
+			<path
+				id="contact-badge-path"
+				d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"
+			/>
+		</defs>
+		<text
+			id="contact-badge-text"
+			class="contact-badge-text"
+			textLength={RING}
+			lengthAdjust="spacing"
+		>
+			<textPath id="contact-badge-textpath" href="#contact-badge-path">{ring}</textPath>
+		</text>
+	</svg>
+	<span id="contact-badge-arrow" class="contact-badge-arrow" aria-hidden="true">↗</span>
+</a>
+
+<script>
+	const bindBadge = () => {
+		const badge = document.getElementById("contact-badge");
+		const footer = document.getElementById("site-footer");
+		if (!badge || !footer || !("IntersectionObserver" in window)) return;
+		if (badge.dataset.observed === "true") return;
+		badge.dataset.observed = "true";
+
+		// Over the footer the badge would cover the email and the way back up.
+		new IntersectionObserver(([entry]) => {
+			badge.classList.toggle("is-away", entry.isIntersecting);
+		}).observe(footer);
+	};
+
+	document.addEventListener("astro:page-load", bindBadge);
+	bindBadge();
+</script>
+
+<style>
+	.contact-badge {
+		position: fixed;
+		inset-block-end: 1.5rem;
+		inset-inline-end: 1.5rem;
+		z-index: 60;
+		display: grid;
+		place-items: center;
+		inline-size: 9rem;
+		block-size: 9rem;
+		border: 1px solid var(--color-border);
+		border-radius: 50%;
+		background: var(--color-paper);
+		color: var(--color-sage);
+		text-decoration: none;
+		transition:
+			opacity 240ms ease,
+			visibility 240ms ease,
+			background 180ms ease,
+			border-color 180ms ease,
+			color 180ms ease;
+	}
+
+	.contact-badge-ring {
+		position: absolute;
+		inset: 0;
+		inline-size: 100%;
+		block-size: 100%;
+		animation: contact-badge-spin 26s linear infinite;
+	}
+
+	.contact-badge-text {
+		font-family: var(--font-mono);
+		font-size: 8.4px;
+		text-transform: uppercase;
+		fill: currentColor;
+	}
+
+	.contact-badge-arrow {
+		font-size: 1.35rem;
+		line-height: 1;
+		transition: translate 200ms ease;
+	}
+
+	.contact-badge:hover .contact-badge-ring,
+	.contact-badge:focus-visible .contact-badge-ring {
+		animation-play-state: paused;
+	}
+
+	.contact-badge:hover,
+	.contact-badge:focus-visible {
+		border-color: var(--color-sage);
+		background: var(--color-sage);
+		color: light-dark(#faf8f3, #1b1915);
+	}
+
+	.contact-badge:hover .contact-badge-arrow,
+	.contact-badge:focus-visible .contact-badge-arrow {
+		translate: 2px -2px;
+	}
+
+	.contact-badge:focus-visible {
+		outline: 2px solid var(--color-sage);
+		outline-offset: 3px;
+	}
+
+	/* Leaving the page for the footer: it already says everything this says. */
+	.contact-badge.is-away {
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+	}
+
+	@keyframes contact-badge-spin {
+		to {
+			rotate: 360deg;
+		}
+	}
+
+	@media (max-width: 899px) {
+		.contact-badge {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.contact-badge-ring {
+			animation: none;
+		}
+	}
+
+	@media print {
+		.contact-badge {
+			display: none;
+		}
+	}
+</style>

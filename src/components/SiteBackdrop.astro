@@ -1,0 +1,219 @@
+---
+/**
+ * The dot-grid paper and the pointer: two fixed decorative layers behind the
+ * content, and a dot that replaces the system cursor on fine pointers.
+ *
+ * Everything is decorative and `pointer-events: none`; no content depends on
+ * it. The cursor only replaces the system one after the script has run and only
+ * where a real pointer exists, so a touch device (or a failed script) keeps the
+ * native behaviour.
+ *
+ * The highlight is a mask over a second dot grid, moved through two custom
+ * properties on <html>, so a single rAF-throttled pointermove drives all three
+ * layers without touching the DOM.
+ */
+---
+
+<div id="site-backdrop" class="backdrop" aria-hidden="true"></div>
+<div id="site-backdrop-highlight" class="backdrop-highlight" aria-hidden="true"></div>
+<div id="site-backdrop-glow" class="backdrop-glow" aria-hidden="true"></div>
+<div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+
+<script>
+  const bound = "__siteBackdropBound";
+
+  function bind() {
+    if ((window as unknown as Record<string, boolean>)[bound]) return;
+    (window as unknown as Record<string, boolean>)[bound] = true;
+
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const toggleCursor = () => {
+      document.documentElement.classList.toggle(
+        "has-custom-cursor",
+        finePointer.matches,
+      );
+    };
+    toggleCursor();
+    finePointer.addEventListener("change", toggleCursor);
+
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    let moved = false;
+
+    /** Grows the dot over anything clickable and lightens it on the sage band. */
+    const markDot = (target: unknown) => {
+      const dot = document.getElementById("cursor-dot");
+      if (!dot || !(target instanceof Element)) return;
+      dot.classList.toggle("is-big", Boolean(target.closest("a, button, summary")));
+      dot.classList.toggle(
+        "is-light",
+        Boolean(target.closest("[data-cursor-invert]")),
+      );
+    };
+
+    /**
+     * ClientRouter swaps the root attributes on every navigation, so
+     * `has-custom-cursor` and the pointer variables disappear: the dot stays in
+     * the DOM but hidden, and the native cursor comes back. Re-apply both from
+     * the last known position, so there is no flash of the system pointer or of
+     * a dot parked in the corner.
+     */
+    const restoreCursor = () => {
+      toggleCursor();
+      if (!moved) return;
+      const root = document.documentElement;
+      root.style.setProperty("--cursor-x", `${x}px`);
+      root.style.setProperty("--cursor-y", `${y}px`);
+      markDot(document.elementFromPoint(x, y));
+    };
+    document.addEventListener("astro:after-swap", restoreCursor);
+    document.addEventListener("astro:page-load", restoreCursor);
+
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        x = event.clientX;
+        y = event.clientY;
+        moved = true;
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          const root = document.documentElement;
+          root.style.setProperty("--cursor-x", `${x}px`);
+          root.style.setProperty("--cursor-y", `${y}px`);
+        });
+      },
+      { passive: true },
+    );
+
+    // Delegated: survives navigation.
+    document.addEventListener(
+      "pointerover",
+      (event) => markDot(event.target),
+      { passive: true },
+    );
+  }
+
+  bind();
+</script>
+
+<style>
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background-image: radial-gradient(
+      circle,
+      var(--color-ink-faint) 1px,
+      transparent 1.4px
+    );
+    background-size: 26px 26px;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+
+  .backdrop-highlight {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image: radial-gradient(
+      circle,
+      var(--color-sage) 1px,
+      transparent 1.4px
+    );
+    background-size: 26px 26px;
+    opacity: 0.55;
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(
+      circle 180px at var(--cursor-x, -400px) var(--cursor-y, -400px),
+      #000 0%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      circle 180px at var(--cursor-x, -400px) var(--cursor-y, -400px),
+      #000 0%,
+      transparent 100%
+    );
+    /* Without an explicit size the mask resolves to the gradient's intrinsic
+       box, so the halo lands in a corner and never under the pointer. */
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  .backdrop-glow {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 444px;
+    block-size: 444px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      var(--color-sage) 0%,
+      color-mix(in oklab, var(--color-sage) 55%, transparent) 42%,
+      transparent 74%
+    );
+    filter: blur(44px);
+    opacity: 0.34;
+    pointer-events: none;
+    z-index: -1;
+    translate: var(--cursor-x, -900px) var(--cursor-y, -900px);
+    transform: translate(-50%, -50%);
+  }
+
+  .cursor-dot {
+    display: none;
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: 999;
+    inline-size: 14px;
+    block-size: 14px;
+    border-radius: 50%;
+    background: var(--color-sage);
+    pointer-events: none;
+    translate: var(--cursor-x, -100px) var(--cursor-y, -100px);
+    transform: translate(-50%, -50%);
+    transition:
+      inline-size 200ms ease,
+      block-size 200ms ease,
+      background 160ms ease;
+  }
+
+  .cursor-dot.is-big {
+    inline-size: 40px;
+    block-size: 40px;
+  }
+
+  .cursor-dot.is-light {
+    background: light-dark(#faf8f3, #f1ede6);
+  }
+
+  /* The native cursor is only hidden once the dot is actually there to replace
+     it; a failed script keeps the system pointer. */
+  :global(html.has-custom-cursor),
+  :global(html.has-custom-cursor) :global(body) {
+    cursor: none;
+  }
+
+  :global(html.has-custom-cursor) .cursor-dot {
+    display: block;
+  }
+
+  /* Text fields keep their own cursor: the I-beam is information here. */
+  :global(html.has-custom-cursor) :is(input, textarea, select) {
+    cursor: auto;
+  }
+
+  @media print {
+    .backdrop,
+    .backdrop-highlight,
+    .backdrop-glow,
+    .cursor-dot {
+      display: none;
+    }
+  }
+</style>

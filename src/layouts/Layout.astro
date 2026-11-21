@@ -12,6 +12,9 @@ import Seo from "../components/Seo.astro";
 import type { Breadcrumb } from "../data/site";
 import type { Locale } from "../i18n/routing";
 import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import SiteBackdrop from "../components/SiteBackdrop.astro";
+import ScrollProgress from "../components/ScrollProgress.astro";
+import ContactBadge from "../components/ContactBadge.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import EasterEgg from "../components/EasterEgg.astro";
@@ -97,12 +100,15 @@ const t = useTranslations(locale);
 		<meta name="generator" content={Astro.generator} />
 	</head>
 	<body>
+		<ScrollProgress />
+		<SiteBackdrop />
 		<a class="skip-link" href="#contenido">{t("skip")}</a>
 		<SiteHeader breadcrumbs={breadcrumbs} lang={locale} />
 		<main id="contenido" class="main container">
 			<slot />
 		</main>
 		<SiteFooter lang={locale} />
+		<ContactBadge lang={locale} />
 		<EasterEgg />
 		<LocaleTransition />
 		<div
