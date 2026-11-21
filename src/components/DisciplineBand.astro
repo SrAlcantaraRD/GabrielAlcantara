@@ -1,0 +1,145 @@
+---
+/**
+ * The sage band: a statement and the five disciplines it covers.
+ *
+ * It spans the content column edge to edge (negative gutter) instead of a card,
+ * which is the colour block the reference uses. `data-cursor-invert` turns the
+ * custom cursor light while it is over the band.
+ */
+import { DISCIPLINES, DISCIPLINES_LEDE, DISCIPLINES_TITLE } from "../data/home";
+---
+
+<section
+  id="home-disciplines"
+  class="disciplines"
+  aria-labelledby="home-disciplines-title"
+  data-cursor-invert
+>
+  <div id="home-disciplines-inner" class="disciplines-inner">
+    <p id="home-disciplines-eyebrow" class="disciplines-eyebrow">Disciplinas</p>
+    <h2 id="home-disciplines-title" class="disciplines-title">{DISCIPLINES_TITLE}</h2>
+    <div id="home-disciplines-body" class="disciplines-body">
+      <p id="home-disciplines-lede" class="disciplines-lede">{DISCIPLINES_LEDE}</p>
+      <ol id="home-disciplines-list" class="disciplines-list">
+        {
+          DISCIPLINES.map((item, i) => (
+            <li id={`home-disciplines-item-${i}`} class="disciplines-item">
+              <span id={`home-disciplines-num-${i}`} class="disciplines-num">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div id={`home-disciplines-entry-${i}`} class="disciplines-entry">
+                <h3 id={`home-disciplines-name-${i}`} class="disciplines-name">{item.title}</h3>
+                <p id={`home-disciplines-text-${i}`} class="disciplines-text">{item.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .disciplines {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-block: 2.5rem 2.75rem;
+    padding-inline: var(--gutter);
+    background: var(--color-sage);
+    color: light-dark(#faf8f3, #1b1915);
+  }
+
+  .disciplines-inner {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .disciplines-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: light-dark(rgb(250 248 243 / 0.72), rgb(27 25 21 / 0.62));
+  }
+
+  .disciplines-eyebrow::before {
+    content: "";
+    inline-size: 1.6rem;
+    block-size: 1px;
+    background: currentColor;
+  }
+
+  .disciplines-title {
+    max-inline-size: 24ch;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 4.4vw, 3.1rem);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .disciplines-body {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .disciplines-body {
+      grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+  }
+
+  .disciplines-lede {
+    max-inline-size: 34rem;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+    color: light-dark(rgb(250 248 243 / 0.82), rgb(27 25 21 / 0.78));
+  }
+
+  .disciplines-list {
+    display: grid;
+  }
+
+  .disciplines-item {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.9rem;
+    border-top: 1px solid light-dark(rgb(250 248 243 / 0.26), rgb(27 25 21 / 0.22));
+  }
+
+  .disciplines-item:last-child {
+    border-bottom: 1px solid light-dark(rgb(250 248 243 / 0.26), rgb(27 25 21 / 0.22));
+  }
+
+  .disciplines-num {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.9;
+    color: light-dark(rgb(250 248 243 / 0.66), rgb(27 25 21 / 0.6));
+  }
+
+  .disciplines-entry {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .disciplines-name {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  .disciplines-text {
+    max-inline-size: 40rem;
+    font-size: 0.78125rem;
+    line-height: 1.65;
+    color: light-dark(rgb(250 248 243 / 0.8), rgb(27 25 21 / 0.76));
+  }
+</style>

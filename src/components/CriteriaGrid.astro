@@ -1,0 +1,108 @@
+---
+/**
+ * The working criteria as four numbered cards, one per `PRINCIPLES` entry.
+ */
+import { CRITERIA } from "../data/home";
+---
+
+<section id="home-criteria" class="section criteria-section" aria-labelledby="home-criteria-title">
+  <div id="home-criteria-head" class="criteria-head">
+    <h2 id="home-criteria-title" class="criteria-title">No sigo un proceso. Sigo un criterio.</h2>
+    <span id="home-criteria-meta" class="section-meta">{CRITERIA.length} principios</span>
+  </div>
+  <p id="home-criteria-lede" class="criteria-lede">
+    Cuatro cosas que no cambian, sea cual sea el proyecto: del primer requisito
+    a la decisión que lo sostiene.
+  </p>
+  <ol id="home-criteria-grid" class="criteria-grid">
+    {
+      CRITERIA.map((item, i) => (
+        <li id={`home-criteria-item-${i}`} class="criteria-card">
+          <span id={`home-criteria-num-${i}`} class="criteria-num">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <h3 id={`home-criteria-card-title-${i}`} class="criteria-card-title">{item.title}</h3>
+          <p id={`home-criteria-card-body-${i}`} class="criteria-card-body">{item.body}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .criteria-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .criteria-title {
+    max-inline-size: 22ch;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 4.2vw, 3rem);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  .criteria-lede {
+    max-inline-size: 46rem;
+    margin-block: 0.9rem 1.75rem;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 300;
+    line-height: 1.55;
+    color: var(--color-ink-muted);
+  }
+
+  .criteria-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .criteria-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .criteria-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .criteria-card {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.35rem 1.4rem 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+  }
+
+  .criteria-num {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--color-sage);
+  }
+
+  .criteria-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-ink);
+  }
+
+  .criteria-card-body {
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--color-ink-muted);
+  }
+</style>

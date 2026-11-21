@@ -2,12 +2,16 @@
 import Layout from "../layouts/Layout.astro";
 import ArchitectureDiagram from "../components/ArchitectureDiagram.astro";
 import AutoPreviews from "../components/AutoPreviews.astro";
+import ColumnLists from "../components/ColumnLists.astro";
+import CriteriaGrid from "../components/CriteriaGrid.astro";
+import DisciplineBand from "../components/DisciplineBand.astro";
 import HeroMorph from "../components/HeroMorph.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import PostCard from "../components/PostCard.astro";
 import { COMPANIES, POSITION_VIEWS } from "../data/cv";
 import { FEATURED_CASE, SELECTED_CASES } from "../data/projects";
 import { FEATURED_POST, OTHER_POSTS, postHref } from "../data/blog";
+import { CONTRIBUTIONS, TOOLKIT } from "../data/home";
 import { SERVICES, SITE, SPECIALTIES } from "../data/site";
 import { spanLabel } from "../lib/period";
 
@@ -69,20 +73,20 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <section class="hero" id="sobre" aria-labelledby="hero-title">
-    <p id="home-hero-eyebrow" class="hero-eyebrow">Software Engineer - Solutions Architect</p>
+    <p id="home-hero-eyebrow" class="hero-eyebrow">Software Engineer · Solutions Architect</p>
     <HeroMorph lines={SITE.headlineLines} words={SITE.headlineWords} />
     <p id="home-hero-lede" class="lede">{SITE.description}</p>
     <p id="home-hero-lede-2" class="lede">
       <AutoPreviews inline id="home-statement-prose" text={SITE.statement} />
     </p>
     <div id="home-hero-actions" class="actions">
-      <a id="home-actions-btn" class="btn" href="/contact/">Contactar conmigo</a>
+      <a id="home-actions-btn" class="btn" href="/contact/">Escríbeme</a>
       <a id="home-actions-btn-2" class="btn btn--ghost" href="/projects/">Ver proyectos</a>
     </div>
     <p id="home-hero-secondary" class="hero-secondary">
-      <a id="home-actions-btn-3" href="/cv/">Descargar CV</a>
+      <a id="home-actions-btn-3" href="/cv/">Ver el CV</a>
       <span id="home-hero-secondary-span" aria-hidden="true">·</span>
-      <a id="home-actions-btn-4" href="/about/">Ver el perfil completo</a>
+      <a id="home-actions-btn-4" href="/about/">Más sobre mí</a>
     </p>
     <div id="home-hero-meta-row" class="meta-row">
       <span id="home-meta-row-is-available" class="is-available">{SITE.availability}</span>
@@ -93,7 +97,7 @@ const jsonLd = [
   <section id="home-section" class="section" aria-labelledby="especialidades-title">
     <div id="home-section-head" class="section-head">
       <h2 class="section-title" id="especialidades-title">Cuatro áreas de trabajo</h2>
-      <span id="home-section-head-meta" class="section-meta">4 frentes</span>
+      <span id="home-section-head-meta" class="section-meta">arquitectura, sistemas, equipo e industria</span>
     </div>
     <div id="home-section-grid" class="grid grid--4">
       {
@@ -108,6 +112,20 @@ const jsonLd = [
       }
     </div>
   </section>
+
+  <ColumnLists
+    idPrefix="home-contributions"
+    title="Lo que aporto a un equipo técnico."
+    meta="tres frentes"
+    columns={CONTRIBUTIONS}
+  />
+
+  <ColumnLists
+    idPrefix="home-toolkit"
+    title="Las que uso para decidir, diseñar y construir."
+    meta="plataforma, datos, herramientas"
+    columns={TOOLKIT}
+  />
 
   <section class="section featured" id="proyectos" aria-labelledby="destacado-title">
     <div id="home-section-head-2" class="section-head">
@@ -157,7 +175,7 @@ const jsonLd = [
   <section id="home-section-2" class="section" aria-labelledby="proyectos-title">
     <div id="home-section-head-3" class="section-head">
       <h2 class="section-title" id="proyectos-title">Proyectos seleccionados</h2>
-      <span id="home-section-head-meta-3" class="section-meta">{selected.length} casos en portada</span>
+      <span id="home-section-head-meta-3" class="section-meta">{selected.length} proyectos</span>
     </div>
     <div id="home-section-grid-2" class="grid grid--3 is-aligned">
       {selected.map((project) => <ProjectCard project={project} brief />)}
@@ -174,8 +192,8 @@ const jsonLd = [
     <p id="home-section-lede" class="section-lede">
       <AutoPreviews inline id="home-experience-lede-prose">
         He trabajado en producto digital, plataformas empresariales y sistemas
-        industriales, liderando las decisiones técnicas y definiendo la implementación,
-        las buenas prácticas y el agent-harness.
+        industriales. Donde he liderado, mi trabajo era decidir la arquitectura,
+        revisar el código y dejar montado el entorno con el que trabajaba el equipo.
       </AutoPreviews>
     </p>
     <ol id="home-section-career" class="career">
@@ -201,6 +219,8 @@ const jsonLd = [
       <a id="home-actions-btn-8" class="btn btn--link" href="/cv/">CV en HTML</a>
     </div>
   </section>
+
+  <CriteriaGrid />
 
   <section class="section" id="blog" aria-labelledby="blog-title">
     <div id="home-section-head-5" class="section-head">
@@ -228,8 +248,10 @@ const jsonLd = [
 
   <section class="section" id="servicios" aria-labelledby="servicios-title">
     <div id="home-section-head-6" class="section-head">
-      <h2 class="section-title" id="servicios-title">Cómo puedo ayudar</h2>
-      <span id="home-section-head-meta-6" class="section-meta">Colaboración técnica</span>
+      <h2 class="section-title" id="servicios-title">Formas de colaborar</h2>
+      <span id="home-section-head-meta-6" class="section-meta">
+        {SERVICES.slice(0, 4).length} de {SERVICES.length} servicios
+      </span>
     </div>
     <div id="home-section-grid-3" class="grid grid--4">
       {
@@ -246,17 +268,17 @@ const jsonLd = [
     </div>
   </section>
 
+  <DisciplineBand />
+
   <section class="closing" id="contacto" aria-labelledby="cierre-title">
-    <h2 class="closing-title" id="cierre-title">
-      ¿Hablamos de arquitectura, sistemas distribuidos o evolución técnica?
-    </h2>
+    <h2 class="closing-title" id="cierre-title">Hablemos de lo que está atascado.</h2>
     <p id="home-closing-p">
-      Si estás trabajando en un problema complejo o necesitas una segunda perspectiva
-      técnica, puedes escribirme.
+      Un sistema que cuesta cambiar, una decisión que no termina de cerrarse o un
+      equipo con poco apoyo técnico. Escríbeme y lo miramos.
     </p>
     <div id="home-closing-actions" class="actions">
-      <a id="home-actions-btn-10" class="btn" href="/contact/">Contactar</a>
-      <a id="home-actions-btn-11" class="btn btn--ghost" href="/services/">Ver cómo puedo ayudar</a>
+      <a id="home-actions-btn-10" class="btn" href="/contact/">Escríbeme</a>
+      <a id="home-actions-btn-11" class="btn btn--ghost" href="/services/">Ver los servicios</a>
     </div>
   </section>
 </Layout>

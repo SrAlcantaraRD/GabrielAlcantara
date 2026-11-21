@@ -1,0 +1,117 @@
+---
+/**
+ * A section of three labelled lists, separated by hairlines: the shape the
+ * reference uses for "what I bring" and "what I use".
+ *
+ * The id prefix is a prop because the home renders it twice; every id on the
+ * page has to stay unique.
+ */
+import type { ColumnGroup } from "../data/home";
+
+interface Props {
+	idPrefix: string;
+	title: string;
+	meta: string;
+	columns: ColumnGroup[];
+}
+
+const { idPrefix, title, meta, columns } = Astro.props;
+---
+
+<section id={idPrefix} class="section columns-section" aria-labelledby={`${idPrefix}-title`}>
+  <div id={`${idPrefix}-head`} class="columns-head">
+    <h2 id={`${idPrefix}-title`} class="columns-title">{title}</h2>
+    <span id={`${idPrefix}-meta`} class="section-meta">{meta}</span>
+  </div>
+  <div id={`${idPrefix}-grid`} class="columns">
+    {
+      columns.map((column, i) => (
+        <div id={`${idPrefix}-col-${i}`} class="columns-col">
+          <h3 id={`${idPrefix}-col-label-${i}`} class="columns-label">{column.label}</h3>
+          <ul id={`${idPrefix}-col-list-${i}`}>
+            {column.items.map((item, k) => (
+              <li id={`${idPrefix}-col-item-${i}-${k}`}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .columns-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .columns-title {
+    /* Let the title shrink so the meta keeps its corner instead of wrapping
+       below a long two-line heading. */
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    max-inline-size: 26ch;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 4.2vw, 3rem);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  .columns {
+    display: grid;
+    gap: 1.75rem;
+    padding-block-start: 1.5rem;
+  }
+
+  .columns-head .section-meta {
+    flex: none;
+  }
+
+  @media (min-width: 768px) {
+    .columns-head {
+      flex-wrap: nowrap;
+    }
+
+    .columns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .columns-col {
+      padding-inline-end: 1.5rem;
+    }
+
+    .columns-col + .columns-col {
+      padding-inline-start: 1.5rem;
+      border-inline-start: 1px solid var(--color-border-subtle);
+    }
+  }
+
+  .columns-label {
+    margin-bottom: 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-sage);
+  }
+
+  .columns-col ul {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .columns-col li {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+</style>
