@@ -12,6 +12,7 @@ import {
 	type TranslatedLocale,
 } from "../i18n/routing";
 import { spanLabelIn } from "../lib/period";
+import { useTranslations } from "../i18n/utils";
 
 interface Props {
 	lang: TranslatedLocale;
@@ -19,6 +20,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = PROFILE[lang];
+const t = useTranslations(lang);
 
 const caseHref = (href: string) => `/${lang}${href}`;
 const postHref = (slug: string) => postHrefIn(lang, slug);
@@ -282,6 +284,7 @@ const formatDate = (iso: string) =>
       <p id="localized-profile-cv-note" class="profile-note">{copy.cv.note}</p>
       <div id="localized-profile-cv-actions" class="actions">
         <a id="localized-profile-actions-btn-6" class="btn" href="/cv/" hreflang="es">{copy.cv.cta}</a>
+        <a id="localized-profile-actions-btn-6-hr" class="btn btn--ghost" href="/cv-rrhh/" hreflang="es">{t("cvHr")}</a>
       </div>
     </div>
   </section>
