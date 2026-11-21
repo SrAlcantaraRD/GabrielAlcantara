@@ -1,0 +1,227 @@
+---
+/**
+ * Three treatments for a labelled list section (what he brings, the tools he
+ * uses): three columns with hairlines (1), one running line per group (2), and
+ * a table where the label is a column and the items flow in two columns (3).
+ */
+import type { ColumnGroup } from "../../data/home";
+
+interface Props {
+	idPrefix: string;
+	title: string;
+	meta: string;
+	columns: ColumnGroup[];
+	variant: 1 | 2 | 3;
+}
+
+const { idPrefix, title, meta, columns, variant } = Astro.props;
+const prefix = `${idPrefix}-alt-${variant}`;
+---
+
+<div id={prefix} class={`col-alt col-alt--${variant}`}>
+	<div id={`${prefix}-head`} class="col-alt-head">
+		<h3 id={`${prefix}-title`} class="col-alt-title">{title}</h3>
+		<span id={`${prefix}-meta`} class="col-alt-meta">{meta}</span>
+	</div>
+
+	{
+		variant === 1 && (
+			<div id={`${prefix}-grid`} class="col-alt-grid">
+				{columns.map((column, i) => (
+					<div id={`${prefix}-col-${i}`} class="col-alt-col">
+						<h4 id={`${prefix}-label-${i}`} class="col-alt-label">{column.label}</h4>
+						<ul id={`${prefix}-list-${i}`} class="col-alt-list">
+							{column.items.map((item, k) => (
+								<li id={`${prefix}-item-${i}-${k}`}>{item}</li>
+							))}
+						</ul>
+					</div>
+				))}
+			</div>
+		)
+	}
+
+	{
+		variant === 2 && (
+			<div id={`${prefix}-runin`} class="col-alt-runin">
+				{columns.map((column, i) => (
+					<p id={`${prefix}-runin-${i}`} class="col-alt-runin-item">
+						<span id={`${prefix}-runin-label-${i}`} class="col-alt-label">{column.label}</span>{" "}
+						<span id={`${prefix}-runin-items-${i}`} class="col-alt-runin-items">
+							{column.items.join(" · ")}
+						</span>
+					</p>
+				))}
+			</div>
+		)
+	}
+
+	{
+		variant === 3 && (
+			<div id={`${prefix}-table`} class="col-alt-table">
+				{columns.map((column, i) => (
+					<div id={`${prefix}-row-${i}`} class="col-alt-row">
+						<h4 id={`${prefix}-row-label-${i}`} class="col-alt-label">{column.label}</h4>
+						<ul id={`${prefix}-row-list-${i}`} class="col-alt-row-list">
+							{column.items.map((item, k) => (
+								<li id={`${prefix}-row-item-${i}-${k}`}>{item}</li>
+							))}
+						</ul>
+					</div>
+				))}
+			</div>
+		)
+	}
+</div>
+
+<style>
+	.col-alt {
+		container-type: inline-size;
+		padding: 2.25rem 1.5rem;
+	}
+
+	.col-alt-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		padding-block-end: 1rem;
+		border-block-end: 1px solid var(--color-border);
+	}
+
+	.col-alt-title {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+		max-inline-size: 26ch;
+		font-family: var(--font-serif);
+		font-size: clamp(1.5rem, 4.4cqi, 2.8rem);
+		font-weight: 400;
+		line-height: 1.06;
+		letter-spacing: -0.02em;
+	}
+
+	.col-alt-meta {
+		flex: none;
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		letter-spacing: 0.06em;
+		color: var(--color-ink-faint);
+	}
+
+	.col-alt-label {
+		font-family: var(--font-mono);
+		font-size: 0.62rem;
+		line-height: 1.4;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-sage);
+	}
+
+	/* 1 — three columns. */
+	.col-alt-grid {
+		display: grid;
+		gap: 1.5rem;
+		padding-block-start: 1.25rem;
+	}
+
+	.col-alt-list {
+		display: grid;
+		gap: 0.45rem;
+		margin-block-start: 0.75rem;
+		font-size: 0.85rem;
+		line-height: 1.45;
+	}
+
+	@container (min-width: 700px) {
+		/* One row from the tablet up: the meta keeps its corner there, and the
+		   title has room for two lines. */
+		.col-alt-head {
+			flex-wrap: nowrap;
+		}
+
+		.col-alt-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 0;
+		}
+
+		.col-alt-col {
+			padding-inline-end: 1.5rem;
+		}
+
+		.col-alt-col + .col-alt-col {
+			padding-inline-start: 1.5rem;
+			border-inline-start: 1px solid var(--color-border-subtle);
+		}
+	}
+
+	/* 2 — one running line per group. */
+	.col-alt-runin {
+		display: grid;
+		gap: 1.15rem;
+		padding-block-start: 1.5rem;
+	}
+
+	.col-alt-runin-item {
+		display: grid;
+		gap: 0.3rem;
+		max-inline-size: 78ch;
+	}
+
+	.col-alt-runin-items {
+		font-size: 0.9rem;
+		line-height: 1.6;
+		color: var(--color-ink);
+	}
+
+	@container (min-width: 760px) {
+		.col-alt-runin-item {
+			grid-template-columns: 12rem 1fr;
+			gap: 1.5rem;
+		}
+	}
+
+	/* 3 — a table: label column, items in two columns. */
+	.col-alt-table {
+		display: grid;
+	}
+
+	.col-alt-row {
+		display: grid;
+		gap: 0.6rem;
+		padding-block: 1.1rem;
+		border-block-end: 1px solid var(--color-border-subtle);
+	}
+
+	.col-alt-row:last-child {
+		border-block-end: 0;
+	}
+
+	.col-alt-row-list {
+		display: grid;
+		gap: 0.3rem 1.5rem;
+		font-size: 0.85rem;
+		line-height: 1.5;
+	}
+
+	@container (min-width: 760px) {
+		.col-alt-row {
+			grid-template-columns: 12rem 1fr;
+			gap: 1.5rem;
+			align-items: baseline;
+		}
+
+		/* Balanced columns: multi-column keeps 8 and 9 items even instead of
+		   filling six and leaving two. */
+		.col-alt-row-list {
+			display: block;
+			columns: 2;
+			column-gap: 1.5rem;
+		}
+
+		.col-alt-row-list li {
+			margin-block-end: 0.3rem;
+			break-inside: avoid;
+		}
+	}
+</style>

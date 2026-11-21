@@ -1,0 +1,495 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ReviewItem from "../components/variants/ReviewItem.astro";
+import FooterAlt from "../components/variants/FooterAlt.astro";
+import DisciplinesAlt from "../components/variants/DisciplinesAlt.astro";
+import CriteriaAlt from "../components/variants/CriteriaAlt.astro";
+import ColumnsAlt from "../components/variants/ColumnsAlt.astro";
+import { CONTRIBUTIONS, TOOLKIT } from "../data/home";
+import { SITE } from "../data/site";
+
+const groups = [
+	{ id: "variantes-footer", label: "Footer" },
+	{ id: "variantes-disciplinas", label: "Disciplinas" },
+	{ id: "variantes-criterios", label: "Criterios" },
+	{ id: "variantes-toolkit", label: "Las que uso" },
+	{ id: "variantes-aportes", label: "Lo que aporto" },
+];
+---
+
+<Layout
+	title="Variantes de diseño"
+	description="Tres alternativas para el footer y las cuatro secciones editoriales de la home, con espacio para comentar cada una."
+	noindex
+	lang="es"
+>
+	<section id="variantes-intro" class="section">
+		<div id="variantes-head" class="section-head">
+			<h1 id="variantes-title" class="section-title">Tres formas de cada bloque</h1>
+			<span id="variantes-meta" class="section-meta">borrador · no indexado</span>
+		</div>
+		<p id="variantes-lede" class="variantes-lede">
+			Cada bloque de la home tiene tres versiones: la actual y dos que se acercan
+			más a la referencia. Marca la que te sirva y deja un comentario; al final se
+			envía todo junto por email.
+		</p>
+		<nav id="variantes-toc" class="variantes-toc" aria-label="Bloques">
+			{groups.map((group, i) => (
+				<a id={`variantes-toc-item-${i}`} href={`#${group.id}`}>{group.label}</a>
+			))}
+		</nav>
+	</section>
+
+	<form id="variantes-form" class="variantes-form">
+		<section id="variantes-footer" class="variantes-group" aria-labelledby="variantes-footer-title">
+			<div id="variantes-footer-head" class="variantes-group-head">
+				<p id="variantes-footer-kicker" class="variantes-group-kicker">01 — Footer</p>
+				<h2 id="variantes-footer-title" class="variantes-group-title">
+					El email como titular, y después el resto
+				</h2>
+			</div>
+
+			<ReviewItem
+				id="fv-1"
+				group="Footer"
+				label="Alternativa 1 (la actual)"
+				note="Contacto con el email grande y, debajo, cuatro columnas: marca, secciones, perfil y redes."
+			>
+				<FooterAlt variant={1} />
+			</ReviewItem>
+
+			<ReviewItem
+				id="fv-2"
+				group="Footer"
+				label="Alternativa 2 (a sangre, la más fiel)"
+				note="El email cruza todo el ancho del bloque, la meta debajo y una sola fila de enlaces: casi nada más."
+			>
+				<FooterAlt variant={2} />
+			</ReviewItem>
+
+			<ReviewItem
+				id="fv-3"
+				group="Footer"
+				label="Alternativa 3 (centrada)"
+				note="El mismo email centrado como colofón, dos botones y tres columnas cortas debajo."
+			>
+				<FooterAlt variant={3} />
+			</ReviewItem>
+		</section>
+
+		<section id="variantes-disciplinas" class="variantes-group" aria-labelledby="variantes-disciplinas-title">
+			<div id="variantes-disciplinas-head" class="variantes-group-head">
+				<p id="variantes-disciplinas-kicker" class="variantes-group-kicker">02 — Disciplinas</p>
+				<h2 id="variantes-disciplinas-title" class="variantes-group-title">La banda verde, de tres maneras</h2>
+			</div>
+
+			<ReviewItem
+				id="disc-1"
+				group="Disciplinas"
+				label="Alternativa 1 (la actual)"
+				note="Banda salvia con el texto a la izquierda y las cinco filas numeradas a la derecha."
+			>
+				<DisciplinesAlt variant={1} />
+			</ReviewItem>
+
+			<ReviewItem
+				id="disc-2"
+				group="Disciplinas"
+				label="Alternativa 2 (bloques)"
+				note="Sin columna de texto: título grande y las cinco disciplinas en bloques numerados de dos o tres columnas."
+			>
+				<DisciplinesAlt variant={2} />
+			</ReviewItem>
+
+			<ReviewItem
+				id="disc-3"
+				group="Disciplinas"
+				label="Alternativa 3 (índice en papel)"
+				note="Sin banda: sobre papel, cada disciplina es una fila de índice y el color queda solo en los números."
+			>
+				<DisciplinesAlt variant={3} />
+			</ReviewItem>
+		</section>
+
+		<section id="variantes-criterios" class="variantes-group" aria-labelledby="variantes-criterios-title">
+			<div id="variantes-criterios-head" class="variantes-group-head">
+				<p id="variantes-criterios-kicker" class="variantes-group-kicker">03 — Criterios</p>
+				<h2 id="variantes-criterios-title" class="variantes-group-title">
+					Criterios y formas de colaborar
+				</h2>
+			</div>
+
+			<ReviewItem
+				id="crit-1"
+				group="Criterios"
+				label="Alternativa 1 (la actual)"
+				note="Cuatro tarjetas iguales, cada una con su número, su principio y su párrafo."
+			>
+				<CriteriaAlt variant={1} />
+			</ReviewItem>
+
+			<ReviewItem
+				id="crit-2"
+				group="Criterios"
+				label="Alternativa 2 (índice numerado)"
+				note="Los cuatro principios como filas de índice, con el título en serif grande y el texto a la derecha."
+			>
+				<CriteriaAlt variant={2} />
+			</ReviewItem>
+
+			<ReviewItem
+				id="crit-3"
+				group="Criterios"
+				label="Alternativa 3 (criterios + colaborar)"
+				note="Los criterios a la izquierda y, al lado, tres formas de colaborar tomadas de los servicios, para que se lean juntos."
+			>
+				<CriteriaAlt variant={3} />
+			</ReviewItem>
+		</section>
+
+		<section id="variantes-toolkit" class="variantes-group" aria-labelledby="variantes-toolkit-title">
+			<div id="variantes-toolkit-head" class="variantes-group-head">
+				<p id="variantes-toolkit-kicker" class="variantes-group-kicker">04 — Las que uso</p>
+				<h2 id="variantes-toolkit-title" class="variantes-group-title">
+					«Las que uso para decidir, diseñar y construir»
+				</h2>
+			</div>
+
+			<ReviewItem
+				id="toolkit-1"
+				group="Las que uso"
+				label="Alternativa 1 (la actual)"
+				note="Tres columnas separadas por hairlines, con las etiquetas en mono y las herramientas en lista."
+			>
+				<ColumnsAlt
+					idPrefix="toolkit"
+					title="Las que uso para decidir, diseñar y construir."
+					meta="plataforma, datos, herramientas"
+					columns={TOOLKIT}
+					variant={1}
+				/>
+			</ReviewItem>
+
+			<ReviewItem
+				id="toolkit-2"
+				group="Las que uso"
+				label="Alternativa 2 (línea corrida)"
+				note="Cada grupo es un párrafo: la etiqueta a la izquierda y las herramientas seguidas, separadas por puntos."
+			>
+				<ColumnsAlt
+					idPrefix="toolkit"
+					title="Las que uso para decidir, diseñar y construir."
+					meta="plataforma, datos, herramientas"
+					columns={TOOLKIT}
+					variant={2}
+				/>
+			</ReviewItem>
+
+			<ReviewItem
+				id="toolkit-3"
+				group="Las que uso"
+				label="Alternativa 3 (tabla)"
+				note="Una tabla real: etiqueta en su columna, herramientas en dos columnas dentro de cada fila."
+			>
+				<ColumnsAlt
+					idPrefix="toolkit"
+					title="Las que uso para decidir, diseñar y construir."
+					meta="plataforma, datos, herramientas"
+					columns={TOOLKIT}
+					variant={3}
+				/>
+			</ReviewItem>
+		</section>
+
+		<section id="variantes-aportes" class="variantes-group" aria-labelledby="variantes-aportes-title">
+			<div id="variantes-aportes-head" class="variantes-group-head">
+				<p id="variantes-aportes-kicker" class="variantes-group-kicker">05 — Lo que aporto</p>
+				<h2 id="variantes-aportes-title" class="variantes-group-title">
+					«Lo que aporto a un equipo técnico»
+				</h2>
+			</div>
+
+			<ReviewItem
+				id="contrib-1"
+				group="Lo que aporto"
+				label="Alternativa 1 (la actual)"
+				note="Tres frentes en tres columnas con hairlines; la lectura es vertical, frente por frente."
+			>
+				<ColumnsAlt
+					idPrefix="contrib"
+					title="Lo que aporto a un equipo técnico."
+					meta="tres frentes"
+					columns={CONTRIBUTIONS}
+					variant={1}
+				/>
+			</ReviewItem>
+
+			<ReviewItem
+				id="contrib-2"
+				group="Lo que aporto"
+				label="Alternativa 2 (línea corrida)"
+				note="Los frentes como párrafos seguidos; más compacto, se lee como una declaración y no como una lista."
+			>
+				<ColumnsAlt
+					idPrefix="contrib"
+					title="Lo que aporto a un equipo técnico."
+					meta="tres frentes"
+					columns={CONTRIBUTIONS}
+					variant={2}
+				/>
+			</ReviewItem>
+
+			<ReviewItem
+				id="contrib-3"
+				group="Lo que aporto"
+				label="Alternativa 3 (tabla)"
+				note="Cada frente es una fila con su etiqueta y sus aportes en dos columnas, separadas por hairlines."
+			>
+				<ColumnsAlt
+					idPrefix="contrib"
+					title="Lo que aporto a un equipo técnico."
+					meta="tres frentes"
+					columns={CONTRIBUTIONS}
+					variant={3}
+				/>
+			</ReviewItem>
+		</section>
+
+		<section id="variantes-send" class="variantes-send" aria-labelledby="variantes-send-title">
+			<h2 id="variantes-send-title" class="variantes-send-title">Enviar el feedback</h2>
+			<p id="variantes-count" class="variantes-count" aria-live="polite">
+				Todavía no has marcado ninguna alternativa.
+			</p>
+			<div id="variantes-actions" class="variantes-actions">
+				<button id="variantes-submit" class="btn" type="button">Enviar por email</button>
+				<button id="variantes-copy" class="btn btn--ghost" type="button">Copiar el texto</button>
+			</div>
+			<p id="variantes-status" class="variantes-status" role="status"></p>
+			<noscript id="variantes-noscript-wrap">
+				<p id="variantes-noscript" class="variantes-status">
+					Sin JavaScript no se puede componer el mensaje: escribe a {SITE.email}.
+				</p>
+			</noscript>
+		</section>
+	</form>
+</Layout>
+
+<script>
+	const email = "gabriel@alcantaramoreno.com";
+
+	const form = document.getElementById("variantes-form") as HTMLFormElement | null;
+	const countEl = document.getElementById("variantes-count");
+	const statusEl = document.getElementById("variantes-status");
+	const submitEl = document.getElementById("variantes-submit");
+	const copyEl = document.getElementById("variantes-copy");
+
+	/**
+	 * One row per alternative the reviewer touched. Each review card is read as
+	 * a unit, so three notes in the same block never collapse into one.
+	 */
+	const readFeedback = () => {
+		if (!form) return [];
+
+		return [...form.querySelectorAll<HTMLElement>(".review-item")].flatMap(
+			(item) => {
+				const pick = item.querySelector<HTMLInputElement>(
+					'input[data-pick]:checked',
+				);
+				const note = item.querySelector<HTMLTextAreaElement>(
+					"textarea[data-note]",
+				);
+				const comment = note?.value.trim() ?? "";
+				if (!pick && comment.length === 0) return [];
+				return [
+					{
+						group: pick?.dataset.pick ?? note?.dataset.note ?? "",
+						label: pick?.value ?? note?.dataset.label ?? "sin marcar",
+						comment,
+					},
+				];
+			},
+		);
+	};
+
+	const compose = () => {
+		const rows = readFeedback();
+		if (rows.length === 0) return null;
+		const lines = rows.map(({ group, label, comment }) =>
+			comment ? `${group} — ${label}\n${comment}` : `${group} — ${label}`,
+		);
+		return [
+			"Feedback de las variantes",
+			"",
+			lines.join("\n\n"),
+			"",
+			"— Enviado desde /variantes/",
+		].join("\n");
+	};
+
+	const refresh = () => {
+		if (!countEl || !form) return;
+		const marked = form.querySelectorAll("[data-pick]:checked").length;
+		const comments = [
+			...form.querySelectorAll<HTMLTextAreaElement>("[data-note]"),
+		].filter((field) => field.value.trim().length > 0).length;
+
+		if (marked === 0 && comments === 0) {
+			countEl.textContent = "Todavía no has marcado ninguna alternativa.";
+			return;
+		}
+		const parts: string[] = [];
+		parts.push(
+			marked === 1
+				? "1 alternativa marcada"
+				: `${marked} alternativas marcadas`,
+		);
+		if (comments > 0) {
+			parts.push(comments === 1 ? "1 comentario" : `${comments} comentarios`);
+		}
+		countEl.textContent = parts.join(" · ");
+	};
+
+	form?.addEventListener("input", refresh);
+	form?.addEventListener("change", refresh);
+	refresh();
+
+	submitEl?.addEventListener("click", () => {
+		const body = compose();
+		if (!body) {
+			if (statusEl) statusEl.textContent = "Marca o comenta algo primero.";
+			return;
+		}
+		const subject = "Feedback de las variantes";
+		window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+		if (statusEl) {
+			statusEl.textContent =
+				"Se abre tu cliente de correo con lo marcado y tus comentarios.";
+		}
+	});
+
+	copyEl?.addEventListener("click", async () => {
+		const body = compose();
+		if (!body) {
+			if (statusEl) statusEl.textContent = "Marca o comenta algo primero.";
+			return;
+		}
+		try {
+			await navigator.clipboard.writeText(body);
+			if (statusEl) statusEl.textContent = "Copiado. Pégalo donde prefieras.";
+		} catch {
+			if (statusEl) {
+				statusEl.textContent = `No se pudo copiar. Escribe a ${email}.`;
+			}
+		}
+	});
+</script>
+
+<style>
+	/* The review is a form: the floating contact badge would sit on the last
+	   textarea. It comes back on every other page. */
+	:global(#contact-badge) {
+		display: none;
+	}
+
+	.variantes-lede {
+		max-inline-size: 68ch;
+		margin-block: 1rem 1.25rem;
+		font-size: 0.95rem;
+		line-height: 1.6;
+		color: var(--color-ink-muted);
+	}
+
+	.variantes-toc {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1rem;
+		padding-block: 0.85rem;
+		border-block: 1px solid var(--color-border-subtle);
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.variantes-toc a {
+		color: var(--color-sage);
+		text-decoration: none;
+	}
+
+	.variantes-toc a:hover {
+		text-decoration: underline;
+	}
+
+	.variantes-form {
+		display: grid;
+		gap: 3rem;
+		margin-block-start: 2.5rem;
+	}
+
+	.variantes-group {
+		display: grid;
+		gap: 1.25rem;
+		scroll-margin-block-start: 5rem;
+	}
+
+	.variantes-group-head {
+		display: grid;
+		gap: 0.4rem;
+		padding-block-end: 0.75rem;
+		border-block-end: 1px solid var(--color-border);
+	}
+
+	.variantes-group-kicker {
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-sage);
+	}
+
+	.variantes-group-title {
+		font-family: var(--font-serif);
+		font-size: 1.5rem;
+		font-weight: 400;
+		line-height: 1.15;
+		letter-spacing: -0.015em;
+	}
+
+	.variantes-send {
+		display: grid;
+		gap: 0.75rem;
+		padding: 1.5rem;
+		border: 1px solid var(--color-border);
+		border-radius: 10px;
+		background: color-mix(in oklab, var(--color-sage) 6%, var(--color-paper));
+	}
+
+	.variantes-send-title {
+		font-family: var(--font-serif);
+		font-size: 1.35rem;
+		font-weight: 400;
+	}
+
+	.variantes-count {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		letter-spacing: 0.04em;
+		color: var(--color-ink-muted);
+	}
+
+	.variantes-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.variantes-actions button {
+		cursor: pointer;
+	}
+
+	.variantes-status {
+		min-block-size: 1.2em;
+		font-size: 0.8rem;
+		color: var(--color-ink-muted);
+	}
+</style>

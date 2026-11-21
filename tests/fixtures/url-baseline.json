@@ -289,5 +289,10 @@
   {
     "path": "/services/",
     "canonical": "https://gabrielalcantara.com/services/"
+  },
+  {
+    "path": "/variantes/",
+    "canonical": "https://gabrielalcantara.com/variantes/",
+    "noindex": true
   }
 ]

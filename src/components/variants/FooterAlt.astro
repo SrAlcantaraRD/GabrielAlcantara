@@ -1,0 +1,401 @@
+---
+/**
+ * Three footer alternatives for the review page, all built around the contact
+ * block that the reference leads with: the email is the footer's headline.
+ *
+ * Variants: 1 the current split, 2 email across the full width with a single
+ * link row (closest to belendiloy), 3 the same email centred like a colophon.
+ *
+ * Everything is a span, not a link: this is a picture of a footer, and clicking
+ * inside a mock should never navigate away from the review.
+ */
+import { SITE } from "../../data/site";
+import { navItems } from "../../i18n/ui";
+
+interface Props {
+	variant: 1 | 2 | 3;
+}
+
+const { variant } = Astro.props;
+const items = navItems("es");
+const year = new Date().getFullYear();
+const shortNav = items.slice(0, 6);
+const resources = [
+	{ label: "CV completo", href: "/cv/" },
+	{ label: "Trayectoria", href: "/experience/" },
+	{ label: "Nakire TPS", href: "/projects/nakire-tps/" },
+	{ label: "Bodega Digital", href: "/projects/bodega-digital/" },
+	{ label: "Pachanga Community", href: "/projects/pachanga-community/" },
+];
+const [local, domain] = SITE.email.split("@");
+const role = "Solutions Architect · Software Engineer";
+const availability = "Disponible · Barcelona · remoto";
+---
+
+{variant === 1 && (
+	<div id="footer-alt-1" class="fa1">
+		<div id="footer-alt-1-contact" class="fa1-contact">
+			<p id="footer-alt-1-eyebrow" class="fa1-eyebrow">Contacto</p>
+			<span id="footer-alt-1-email" class="fa1-email">{local}@<wbr id="footer-alt-1-email-break" />{domain}</span>
+			<p id="footer-alt-1-meta" class="fa1-meta">
+				<span id="footer-alt-1-dot" class="fa1-dot" aria-hidden="true"></span>
+				{availability}
+			</p>
+		</div>
+		<div id="footer-alt-1-grid" class="fa1-grid">
+			<div id="footer-alt-1-brand" class="fa1-brand">
+				<span id="footer-alt-1-name">{SITE.name}</span>
+				<p id="footer-alt-1-role">{role}</p>
+			</div>
+			<div id="footer-alt-1-col-1">
+				<span id="footer-alt-1-head-1" class="fa1-head">Secciones</span>
+				<ul id="footer-alt-1-list-1">
+					{items.map((item, i) => (
+						<li id={`footer-alt-1-li-1-${i}`}>{item.label}</li>
+					))}
+				</ul>
+			</div>
+			<div id="footer-alt-1-col-2">
+				<span id="footer-alt-1-head-2" class="fa1-head">Perfil</span>
+				<ul id="footer-alt-1-list-2">
+					{resources.map((item, i) => (
+						<li id={`footer-alt-1-li-2-${i}`}>{item.label}</li>
+					))}
+				</ul>
+			</div>
+			<div id="footer-alt-1-col-3">
+				<span id="footer-alt-1-head-3" class="fa1-head">Redes</span>
+				<ul id="footer-alt-1-list-3">
+					{SITE.socials.map((social, i) => (
+						<li id={`footer-alt-1-li-3-${i}`}>{social.label}</li>
+					))}
+				</ul>
+			</div>
+		</div>
+		<div id="footer-alt-1-bar" class="fa1-bar">
+			<span id="footer-alt-1-copy">© {year} {SITE.name}</span>
+			<span id="footer-alt-1-top">Volver arriba ↑</span>
+		</div>
+	</div>
+)}
+
+{variant === 2 && (
+	<div id="footer-alt-2" class="fa2">
+		<p id="footer-alt-2-eyebrow" class="fa2-eyebrow">Contacto</p>
+		<span id="footer-alt-2-email" class="fa2-email">{local}@<wbr id="footer-alt-2-email-break" />{domain}</span>
+		<div id="footer-alt-2-meta-row" class="fa2-meta-row">
+			<p id="footer-alt-2-meta" class="fa2-meta">{availability}</p>
+			<span id="footer-alt-2-top" class="fa2-top">Volver arriba ↑</span>
+		</div>
+		<nav id="footer-alt-2-nav" class="fa2-nav" aria-label="Secciones">
+			{items.map((item, i) => (
+				<span id={`footer-alt-2-nav-item-${i}`}>{item.label}</span>
+			))}
+		</nav>
+		<div id="footer-alt-2-bar" class="fa2-bar">
+			<span id="footer-alt-2-copy">© {year} {SITE.name}</span>
+			<span id="footer-alt-2-social" class="fa2-social">
+				{SITE.socials.map((social, i) => (
+					<span id={`footer-alt-2-social-item-${i}`}>{social.label}</span>
+				))}
+			</span>
+			<span id="footer-alt-2-since">desde 2011</span>
+		</div>
+	</div>
+)}
+
+{variant === 3 && (
+	<div id="footer-alt-3" class="fa3">
+		<div id="footer-alt-3-contact" class="fa3-contact">
+			<p id="footer-alt-3-eyebrow" class="fa3-eyebrow">Contacto</p>
+			<span id="footer-alt-3-email" class="fa3-email">{local}@<wbr id="footer-alt-3-email-break" />{domain}</span>
+			<p id="footer-alt-3-meta" class="fa3-meta">{availability}</p>
+			<div id="footer-alt-3-actions" class="fa3-actions">
+				<span id="footer-alt-3-cta" class="fa3-btn">Escríbeme</span>
+				<span id="footer-alt-3-secondary" class="fa3-btn fa3-btn--ghost">Ver el CV</span>
+			</div>
+		</div>
+		<div id="footer-alt-3-grid" class="fa3-grid">
+			<div id="footer-alt-3-col-1">
+				<span id="footer-alt-3-head-1" class="fa3-head">Secciones</span>
+				<ul id="footer-alt-3-list-1">
+					{shortNav.map((item, i) => (
+						<li id={`footer-alt-3-li-1-${i}`}>{item.label}</li>
+					))}
+				</ul>
+			</div>
+			<div id="footer-alt-3-col-2">
+				<span id="footer-alt-3-head-2" class="fa3-head">Perfil</span>
+				<ul id="footer-alt-3-list-2">
+					{resources.slice(0, 3).map((item, i) => (
+						<li id={`footer-alt-3-li-2-${i}`}>{item.label}</li>
+					))}
+				</ul>
+			</div>
+			<div id="footer-alt-3-col-3">
+				<span id="footer-alt-3-head-3" class="fa3-head">Redes</span>
+				<ul id="footer-alt-3-list-3">
+					{SITE.socials.map((social, i) => (
+						<li id={`footer-alt-3-li-3-${i}`}>{social.label}</li>
+					))}
+				</ul>
+			</div>
+		</div>
+		<div id="footer-alt-3-bar" class="fa3-bar">
+			<span id="footer-alt-3-copy">© {year} {SITE.name}</span>
+			<span id="footer-alt-3-since">4 etapas · desde 2011</span>
+			<span id="footer-alt-3-top">Volver arriba ↑</span>
+		</div>
+	</div>
+)}
+
+<style>
+	.fa1,
+	.fa2,
+	.fa3 {
+		padding: 0 1.5rem;
+		border-block-start: 1px solid var(--color-border);
+		color: var(--color-ink);
+		container-type: inline-size;
+	}
+
+	.fa1-eyebrow,
+	.fa2-eyebrow,
+	.fa3-eyebrow {
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--color-sage);
+	}
+
+	/* 1 — the current split: contact, four columns, bar. */
+	.fa1-contact {
+		display: grid;
+		justify-items: start;
+		gap: 0.7rem;
+		padding-block: 2.5rem 1.75rem;
+	}
+
+	.fa1-email {
+		font-family: var(--font-serif);
+		font-size: clamp(1.15rem, 6.2cqi, 4.2rem);
+		line-height: 1.02;
+		letter-spacing: -0.025em;
+	}
+
+	.fa1-meta,
+	.fa2-meta,
+	.fa3-meta {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-family: var(--font-mono);
+		font-size: 0.625rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+	}
+
+	.fa1-dot {
+		inline-size: 0.4rem;
+		block-size: 0.4rem;
+		border-radius: 50%;
+		background: var(--color-sage);
+	}
+
+	.fa1-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.75rem 2rem;
+		padding-block: 1.75rem;
+		border-block-start: 1px solid var(--color-border-subtle);
+	}
+
+	.fa1-brand {
+		display: grid;
+		gap: 0.4rem;
+		align-content: start;
+	}
+
+	.fa1-brand > span {
+		font-family: var(--font-serif);
+		font-size: 1.35rem;
+	}
+
+	.fa1-role {
+		max-inline-size: 26ch;
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: var(--color-ink-muted);
+	}
+
+	.fa1-head {
+		display: block;
+		margin-block-end: 0.75rem;
+		font-family: var(--font-mono);
+		font-size: 0.625rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-sage);
+	}
+
+	.fa1-grid ul {
+		display: grid;
+		gap: 0.45rem;
+		font-size: 0.8125rem;
+		color: var(--color-ink-muted);
+	}
+
+	.fa1-bar,
+	.fa2-bar,
+	.fa3-bar {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		padding-block: 0.9rem;
+		border-block-start: 1px solid var(--color-border);
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		letter-spacing: 0.04em;
+		color: var(--color-ink-faint);
+	}
+
+	@container (min-width: 640px) {
+		.fa1-grid {
+			grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+			gap: 2rem;
+		}
+	}
+
+	/* 2 — the reference: the address across the full width, one link row. */
+	.fa2 {
+		padding-block-start: 2.5rem;
+	}
+
+	.fa2-email {
+		display: block;
+		margin-block: 1rem 1.1rem;
+		font-family: var(--font-serif);
+		font-size: clamp(1.2rem, 7cqi, 4.7rem);
+		line-height: 1;
+		letter-spacing: -0.03em;
+	}
+
+	.fa2-meta-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+		padding-block-end: 1.5rem;
+		border-block-end: 1px solid var(--color-border);
+	}
+
+	.fa2-top {
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-sage);
+	}
+
+	.fa2-nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 1.35rem;
+		padding-block: 1.1rem;
+		font-size: 0.8125rem;
+		color: var(--color-ink-muted);
+	}
+
+	.fa2-social {
+		display: flex;
+		gap: 1rem;
+	}
+
+	.fa2-social span + span::before {
+		content: "·";
+		margin-inline-end: 1rem;
+		color: var(--color-border);
+	}
+
+	/* 3 — the same contact, centred like a colophon. */
+	.fa3-contact {
+		display: grid;
+		justify-items: center;
+		gap: 0.85rem;
+		padding-block: 2.75rem 2.25rem;
+		text-align: center;
+	}
+
+	.fa3-email {
+		font-family: var(--font-serif);
+		font-size: clamp(1.15rem, 5.8cqi, 3.6rem);
+		line-height: 1;
+		letter-spacing: -0.02em;
+	}
+
+	.fa3-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem;
+		margin-block-start: 0.35rem;
+	}
+
+	.fa3-btn {
+		padding: 0.55rem 1rem;
+		border: 1px solid var(--color-sage);
+		border-radius: 6px;
+		background: var(--color-sage);
+		font-size: 0.8125rem;
+		color: light-dark(#faf8f3, #1b1915);
+	}
+
+	.fa3-btn--ghost {
+		background: transparent;
+		border-color: var(--color-border);
+		color: var(--color-ink);
+	}
+
+	.fa3-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem;
+		padding-block: 1.75rem;
+		border-block-start: 1px solid var(--color-border-subtle);
+		text-align: center;
+	}
+
+	.fa3-head {
+		display: block;
+		margin-block-end: 0.65rem;
+		font-family: var(--font-mono);
+		font-size: 0.6rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-sage);
+	}
+
+	.fa3-grid ul {
+		display: grid;
+		gap: 0.35rem;
+		font-size: 0.8125rem;
+		color: var(--color-ink-muted);
+	}
+
+	@container (max-width: 640px) {
+		/* The brand gets the full row: in a two-column grid it was wrapping its
+		   own name and role into a narrow cell. */
+		.fa1-brand {
+			grid-column: 1 / -1;
+		}
+
+		.fa3-grid {
+			grid-template-columns: 1fr;
+			text-align: start;
+		}
+	}
+</style>

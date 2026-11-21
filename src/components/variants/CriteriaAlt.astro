@@ -1,0 +1,356 @@
+---
+/**
+ * Three treatments for the criteria block: four cards (1), a numbered index
+ * where the title carries the weight (2), and a split where the criteria sit
+ * beside the shapes a collaboration can take (3).
+ */
+import { CRITERIA } from "../../data/home";
+import { SERVICES } from "../../data/site";
+
+interface Props {
+	variant: 1 | 2 | 3;
+}
+
+const { variant } = Astro.props;
+const title = "No sigo un proceso. Sigo un criterio.";
+const lede =
+	"Cuatro cosas que no cambian, sea cual sea el proyecto: del primer requisito a la decisión que lo sostiene.";
+const collab = SERVICES.slice(0, 3);
+---
+
+{variant === 1 && (
+	<div id="crit-alt-1" class="ca1">
+		<div id="crit-alt-1-head" class="ca1-head">
+			<h3 id="crit-alt-1-title" class="ca1-title">{title}</h3>
+			<span id="crit-alt-1-meta" class="ca1-meta">4 principios</span>
+		</div>
+		<p id="crit-alt-1-lede" class="ca1-lede">{lede}</p>
+		<ul id="crit-alt-1-grid" class="ca1-grid">
+			{CRITERIA.map((item, i) => (
+				<li id={`crit-alt-1-card-${i}`} class="ca1-card">
+					<span id={`crit-alt-1-num-${i}`} class="ca1-num">{String(i + 1).padStart(2, "0")}</span>
+					<span id={`crit-alt-1-name-${i}`} class="ca1-name">{item.title}</span>
+					<p id={`crit-alt-1-text-${i}`} class="ca1-text">{item.body}</p>
+				</li>
+			))}
+		</ul>
+	</div>
+)}
+
+{variant === 2 && (
+	<div id="crit-alt-2" class="ca2">
+		<div id="crit-alt-2-head" class="ca2-head">
+			<p id="crit-alt-2-eyebrow" class="ca2-eyebrow">Criterios</p>
+			<h3 id="crit-alt-2-title" class="ca2-title">{title}</h3>
+			<p id="crit-alt-2-lede" class="ca2-lede">{lede}</p>
+		</div>
+		<ol id="crit-alt-2-list" class="ca2-list">
+			{CRITERIA.map((item, i) => (
+				<li id={`crit-alt-2-item-${i}`} class="ca2-item">
+					<span id={`crit-alt-2-num-${i}`} class="ca2-num">{String(i + 1).padStart(2, "0")}</span>
+					<span id={`crit-alt-2-name-${i}`} class="ca2-name">{item.title}</span>
+					<p id={`crit-alt-2-text-${i}`} class="ca2-text">{item.body}</p>
+				</li>
+			))}
+		</ol>
+	</div>
+)}
+
+{variant === 3 && (
+	<div id="crit-alt-3" class="ca3">
+		<div id="crit-alt-3-head" class="ca3-head">
+			<p id="crit-alt-3-eyebrow" class="ca3-eyebrow">Criterios</p>
+			<h3 id="crit-alt-3-title" class="ca3-title">{title}</h3>
+			<p id="crit-alt-3-lede" class="ca3-lede">{lede}</p>
+		</div>
+		<div id="crit-alt-3-body" class="ca3-body">
+			<ol id="crit-alt-3-list" class="ca3-list">
+				{CRITERIA.map((item, i) => (
+					<li id={`crit-alt-3-item-${i}`} class="ca3-item">
+						<span id={`crit-alt-3-num-${i}`} class="ca3-num">
+							{String(i + 1).padStart(2, "0")}
+						</span>
+						<div id={`crit-alt-3-entry-${i}`} class="ca3-entry">
+							<span id={`crit-alt-3-name-${i}`} class="ca3-name">{item.title}</span>
+							<p id={`crit-alt-3-text-${i}`} class="ca3-text">{item.body}</p>
+						</div>
+					</li>
+				))}
+			</ol>
+			<aside id="crit-alt-3-collab" class="ca3-collab">
+				<p id="crit-alt-3-collab-label" class="ca3-collab-label">Formas de colaborar</p>
+				<ol id="crit-alt-3-collab-list" class="ca3-collab-list">
+					{collab.map((service, i) => (
+						<li id={`crit-alt-3-collab-item-${i}`} class="ca3-collab-item">
+							<span id={`crit-alt-3-collab-name-${i}`} class="ca3-collab-name">{service.title}</span>
+							<p id={`crit-alt-3-collab-text-${i}`} class="ca3-collab-text">{service.body}</p>
+						</li>
+					))}
+				</ol>
+			</aside>
+		</div>
+	</div>
+)}
+
+<style>
+	.ca1,
+	.ca2,
+	.ca3 {
+		container-type: inline-size;
+		padding: 2.25rem 1.5rem;
+	}
+
+	.ca1-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		padding-block-end: 1rem;
+		border-block-end: 1px solid var(--color-border);
+	}
+
+	.ca1-title {
+		flex: 1 1 auto;
+		min-inline-size: 0;
+		max-inline-size: 22ch;
+		font-family: var(--font-serif);
+		font-size: clamp(1.5rem, 4.6cqi, 2.8rem);
+		font-weight: 400;
+		line-height: 1.06;
+		letter-spacing: -0.02em;
+	}
+
+	.ca1-meta {
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		letter-spacing: 0.06em;
+		color: var(--color-ink-faint);
+	}
+
+	.ca1-lede {
+		margin-block: 1rem 1.5rem;
+		max-inline-size: 62ch;
+		font-size: 0.875rem;
+		line-height: 1.55;
+		color: var(--color-ink-muted);
+	}
+
+	.ca1-grid {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.ca1-card {
+		display: grid;
+		gap: 0.55rem;
+		padding: 1.1rem 1.1rem 1.25rem;
+		border: 1px solid var(--color-border);
+		border-radius: 8px;
+	}
+
+	.ca1-num,
+	.ca2-num,
+	.ca3-num {
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		letter-spacing: 0.1em;
+		color: var(--color-sage);
+	}
+
+	.ca1-name {
+		font-family: var(--font-serif);
+		font-size: 1.05rem;
+		line-height: 1.2;
+	}
+
+	.ca1-text {
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: var(--color-ink-muted);
+	}
+
+	@container (min-width: 700px) {
+		.ca1-grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	/* 2 — the index. */
+	.ca2 {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.ca2-head {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	.ca2-eyebrow,
+	.ca3-eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		font-family: var(--font-mono);
+		font-size: 0.6rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--color-sage);
+	}
+
+	.ca2-eyebrow::before,
+	.ca3-eyebrow::before {
+		content: "";
+		inline-size: 1.4rem;
+		block-size: 1px;
+		background: currentColor;
+	}
+
+	.ca2-title,
+	.ca3-title {
+		max-inline-size: 24ch;
+		font-family: var(--font-serif);
+		font-size: clamp(1.6rem, 5cqi, 3rem);
+		font-weight: 400;
+		line-height: 1.05;
+		letter-spacing: -0.02em;
+	}
+
+	.ca2-lede,
+	.ca3-lede {
+		max-inline-size: 56ch;
+		font-size: 0.875rem;
+		line-height: 1.55;
+		color: var(--color-ink-muted);
+	}
+
+	.ca2-item {
+		display: grid;
+		grid-template-columns: 2rem 1fr;
+		gap: 0.3rem 0.9rem;
+		padding-block: 1rem;
+		border-block-start: 1px solid var(--color-border-subtle);
+	}
+
+	.ca2-name {
+		font-family: var(--font-serif);
+		font-size: 1.3rem;
+		line-height: 1.18;
+	}
+
+	.ca2-text {
+		grid-column: 2;
+		max-inline-size: 58ch;
+		font-size: 0.8125rem;
+		line-height: 1.55;
+		color: var(--color-ink-muted);
+	}
+
+	@container (min-width: 760px) {
+		.ca2-item {
+			grid-template-columns: 2.5rem minmax(0, 0.9fr) minmax(0, 1.1fr);
+			align-items: baseline;
+			gap: 1rem;
+		}
+
+		.ca2-text {
+			grid-column: 3;
+		}
+	}
+
+	/* 3 — criteria beside the ways to work together. */
+	.ca3 {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.ca3-head {
+		display: grid;
+		gap: 0.75rem;
+		padding-block-end: 1.25rem;
+		border-block-end: 1px solid var(--color-border);
+	}
+
+	.ca3-body {
+		display: grid;
+		gap: 2rem;
+	}
+
+	.ca3-item {
+		display: grid;
+		grid-template-columns: 1.75rem 1fr;
+		gap: 0.75rem;
+		padding-block: 0.85rem;
+		border-block-start: 1px solid var(--color-border-subtle);
+	}
+
+	.ca3-item:first-child {
+		border-block-start: 0;
+		padding-block-start: 0;
+	}
+
+	.ca3-entry {
+		display: grid;
+		gap: 0.25rem;
+	}
+
+	.ca3-name {
+		font-family: var(--font-serif);
+		font-size: 1.1rem;
+		line-height: 1.2;
+	}
+
+	.ca3-text {
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: var(--color-ink-muted);
+	}
+
+	.ca3-collab {
+		display: grid;
+		gap: 0.85rem;
+		align-content: start;
+		padding: 1.1rem;
+		border-radius: 8px;
+		background: color-mix(in oklab, var(--color-sage) 8%, var(--color-paper));
+	}
+
+	.ca3-collab-label {
+		font-family: var(--font-mono);
+		font-size: 0.6rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--color-sage);
+	}
+
+	.ca3-collab-list {
+		display: grid;
+		gap: 0.9rem;
+	}
+
+	.ca3-collab-item {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.ca3-collab-name {
+		font-family: var(--font-serif);
+		font-size: 1rem;
+		line-height: 1.2;
+	}
+
+	.ca3-collab-text {
+		font-size: 0.78rem;
+		line-height: 1.5;
+		color: var(--color-ink-muted);
+	}
+
+	@container (min-width: 820px) {
+		.ca3-body {
+			grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+			gap: 2.5rem;
+			align-items: start;
+		}
+	}
+</style>

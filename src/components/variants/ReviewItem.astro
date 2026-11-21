@@ -1,0 +1,137 @@
+---
+/**
+ * One alternative on the review page: a label, the rendered variant, and the
+ * two fields the review needs — a check to pick it and a box to comment.
+ */
+interface Props {
+	id: string;
+	group: string;
+	label: string;
+	note: string;
+}
+
+const { id, group, label, note } = Astro.props;
+---
+
+<article id={id} class="review-item">
+	<header id={`${id}-head`} class="review-head">
+		<p id={`${id}-tag`} class="review-tag">{label}</p>
+		<p id={`${id}-note`} class="review-note">{note}</p>
+	</header>
+	<div id={`${id}-stage`} class="review-stage">
+		<slot />
+	</div>
+	<div id={`${id}-feedback`} class="review-feedback">
+		<label id={`${id}-pick-label`} class="review-pick" for={`${id}-pick`}>
+			<input id={`${id}-pick`} type="checkbox" name={group} value={label} data-pick={group} />
+			<span id={`${id}-pick-text`}>Me quedo con esta</span>
+		</label>
+		<label id={`${id}-text-label`} class="review-text-label" for={`${id}-text`}>
+			Comentario
+		</label>
+		<textarea
+			id={`${id}-text`}
+			class="review-text"
+			name={`note-${id}`}
+			rows="2"
+			data-note={group}
+			data-label={label}
+			placeholder="Qué cambiarías, qué te falta, qué te sobra…"
+		></textarea>
+	</div>
+</article>
+
+<style>
+	.review-item {
+		display: grid;
+		gap: 1rem;
+		padding: 1.25rem;
+		border: 1px solid var(--color-border);
+		border-radius: 10px;
+		background: var(--color-paper);
+	}
+
+	.review-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.35rem 0.85rem;
+	}
+
+	.review-tag {
+		margin: 0;
+		padding: 0.15rem 0.5rem;
+		border-radius: 4px;
+		background: color-mix(in oklab, var(--color-sage) 14%, transparent);
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-sage);
+	}
+
+	.review-note {
+		margin: 0;
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: var(--color-ink-muted);
+	}
+
+	.review-stage {
+		overflow: hidden;
+		border: 1px solid var(--color-border-subtle);
+		border-radius: 6px;
+		background: var(--color-paper);
+	}
+
+	.review-feedback {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		align-items: center;
+		gap: 0.5rem 1rem;
+		padding-block-start: 0.25rem;
+	}
+
+	.review-pick {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.8125rem;
+		color: var(--color-ink);
+		cursor: pointer;
+	}
+
+	.review-pick input {
+		inline-size: 1.05rem;
+		block-size: 1.05rem;
+		accent-color: var(--color-sage);
+	}
+
+	.review-text-label {
+		justify-self: end;
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+	}
+
+	.review-text {
+		grid-column: 1 / -1;
+		inline-size: 100%;
+		padding: 0.55rem 0.7rem;
+		border: 1px solid var(--color-border);
+		border-radius: 6px;
+		background: var(--color-paper);
+		font-family: inherit;
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: var(--color-ink);
+		resize: vertical;
+	}
+
+	.review-text:focus-visible {
+		outline: 2px solid var(--color-sage);
+		outline-offset: 1px;
+	}
+</style>

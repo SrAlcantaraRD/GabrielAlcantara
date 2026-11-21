@@ -1,0 +1,330 @@
+---
+/**
+ * Three treatments for the disciplines block: the sage band with numbered rows
+ * (1), the same band as a grid of numbered blocks (2), and a paper index with
+ * hairlines where the colour only appears in the numbers (3).
+ */
+import { DISCIPLINES, DISCIPLINES_LEDE, DISCIPLINES_TITLE } from "../../data/home";
+
+interface Props {
+	variant: 1 | 2 | 3;
+}
+
+const { variant } = Astro.props;
+const count = String(DISCIPLINES.length).padStart(2, "0");
+---
+
+{variant === 1 && (
+	<div id="disc-alt-1" class="da1">
+		<div id="disc-alt-1-inner" class="da1-inner">
+			<p id="disc-alt-1-eyebrow" class="da1-eyebrow">Disciplinas</p>
+			<h3 id="disc-alt-1-title" class="da1-title">{DISCIPLINES_TITLE}</h3>
+			<div id="disc-alt-1-body" class="da1-body">
+				<p id="disc-alt-1-lede" class="da1-lede">{DISCIPLINES_LEDE}</p>
+				<ol id="disc-alt-1-list" class="da1-list">
+					{DISCIPLINES.map((item, i) => (
+						<li id={`disc-alt-1-item-${i}`} class="da1-item">
+							<span id={`disc-alt-1-num-${i}`} class="da1-num">
+								{String(i + 1).padStart(2, "0")}
+							</span>
+							<div id={`disc-alt-1-entry-${i}`} class="da1-entry">
+								<span id={`disc-alt-1-name-${i}`} class="da1-name">{item.title}</span>
+								<p id={`disc-alt-1-text-${i}`} class="da1-text">{item.body}</p>
+							</div>
+						</li>
+					))}
+				</ol>
+			</div>
+		</div>
+	</div>
+)}
+
+{variant === 2 && (
+	<div id="disc-alt-2" class="da2">
+		<p id="disc-alt-2-eyebrow" class="da2-eyebrow">Disciplinas — {count}</p>
+		<h3 id="disc-alt-2-title" class="da2-title">{DISCIPLINES_TITLE}</h3>
+		<ul id="disc-alt-2-grid" class="da2-grid">
+			{DISCIPLINES.map((item, i) => (
+				<li id={`disc-alt-2-item-${i}`} class="da2-item">
+					<span id={`disc-alt-2-num-${i}`} class="da2-num">{String(i + 1).padStart(2, "0")}</span>
+					<span id={`disc-alt-2-name-${i}`} class="da2-name">{item.title}</span>
+					<p id={`disc-alt-2-text-${i}`} class="da2-text">{item.body}</p>
+				</li>
+			))}
+		</ul>
+	</div>
+)}
+
+{variant === 3 && (
+	<div id="disc-alt-3" class="da3">
+		<div id="disc-alt-3-head" class="da3-head">
+			<p id="disc-alt-3-eyebrow" class="da3-eyebrow">Disciplinas</p>
+			<h3 id="disc-alt-3-title" class="da3-title">{DISCIPLINES_TITLE}</h3>
+			<p id="disc-alt-3-lede" class="da3-lede">{DISCIPLINES_LEDE}</p>
+		</div>
+		<ol id="disc-alt-3-list" class="da3-list">
+			{DISCIPLINES.map((item, i) => (
+				<li id={`disc-alt-3-item-${i}`} class="da3-item">
+					<span id={`disc-alt-3-num-${i}`} class="da3-num">{String(i + 1).padStart(2, "0")}</span>
+					<span id={`disc-alt-3-name-${i}`} class="da3-name">{item.title}</span>
+					<p id={`disc-alt-3-text-${i}`} class="da3-text">{item.body}</p>
+				</li>
+			))}
+		</ol>
+	</div>
+)}
+
+<style>
+	.da1,
+	.da2,
+	.da3 {
+		container-type: inline-size;
+	}
+
+	/* 1 — the band as it is today. */
+	.da1 {
+		padding: 2rem 1.5rem;
+		background: var(--color-sage);
+		color: light-dark(#faf8f3, #1b1915);
+	}
+
+	.da1-inner {
+		display: grid;
+		gap: 1.1rem;
+	}
+
+	.da1-eyebrow,
+	.da2-eyebrow,
+	.da3-eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		font-family: var(--font-mono);
+		font-size: 0.6rem;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+	}
+
+	.da1-eyebrow {
+		color: light-dark(rgb(250 248 243 / 0.72), rgb(27 25 21 / 0.62));
+	}
+
+	.da1-eyebrow::before,
+	.da2-eyebrow::before {
+		content: "";
+		inline-size: 1.4rem;
+		block-size: 1px;
+		background: currentColor;
+	}
+
+	.da1-title,
+	.da2-title {
+		max-inline-size: 26ch;
+		font-family: var(--font-serif);
+		font-size: clamp(1.5rem, 4.4cqi, 2.9rem);
+		font-weight: 400;
+		line-height: 1.06;
+		letter-spacing: -0.02em;
+	}
+
+	.da1-body {
+		display: grid;
+		gap: 1.5rem;
+	}
+
+	.da1-lede {
+		max-inline-size: 42ch;
+		font-size: 0.875rem;
+		line-height: 1.55;
+		color: light-dark(rgb(250 248 243 / 0.78), rgb(27 25 21 / 0.74));
+	}
+
+	.da1-item {
+		display: grid;
+		grid-template-columns: 2.25rem 1fr;
+		gap: 0.85rem;
+		padding-block: 0.7rem;
+		border-block-start: 1px solid light-dark(rgb(250 248 243 / 0.2), rgb(27 25 21 / 0.16));
+	}
+
+	.da1-num,
+	.da2-num,
+	.da3-num {
+		font-family: var(--font-mono);
+		font-size: 0.65rem;
+		letter-spacing: 0.1em;
+	}
+
+	.da1-num {
+		color: light-dark(rgb(250 248 243 / 0.55), rgb(27 25 21 / 0.5));
+	}
+
+	.da1-entry {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.da1-name {
+		font-family: var(--font-serif);
+		font-size: 1.05rem;
+		line-height: 1.2;
+	}
+
+	.da1-text {
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: light-dark(rgb(250 248 243 / 0.72), rgb(27 25 21 / 0.7));
+	}
+
+	@container (min-width: 720px) {
+		.da1 {
+			padding: 2.5rem 2rem;
+		}
+
+		.da1-body {
+			grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+			gap: 2.5rem;
+			align-items: start;
+		}
+	}
+
+	/* 2 — the band as numbered blocks. */
+	.da2 {
+		display: grid;
+		gap: 1.1rem;
+		padding: 2.5rem 1.5rem;
+		background: var(--color-sage);
+		color: light-dark(#faf8f3, #1b1915);
+	}
+
+	.da2-eyebrow {
+		color: light-dark(rgb(250 248 243 / 0.72), rgb(27 25 21 / 0.62));
+	}
+
+	.da2-title {
+		max-inline-size: 30ch;
+		font-size: clamp(1.6rem, 5.2cqi, 3.2rem);
+	}
+
+	.da2-grid {
+		display: grid;
+		gap: 1.5rem 2rem;
+		margin-block-start: 0.75rem;
+	}
+
+	.da2-item {
+		display: grid;
+		gap: 0.3rem;
+		padding-block-start: 0.7rem;
+		border-block-start: 1px solid light-dark(rgb(250 248 243 / 0.28), rgb(27 25 21 / 0.2));
+	}
+
+	.da2-num {
+		color: light-dark(rgb(250 248 243 / 0.6), rgb(27 25 21 / 0.55));
+	}
+
+	.da2-name {
+		font-family: var(--font-serif);
+		font-size: 1.15rem;
+		line-height: 1.15;
+	}
+
+	.da2-text {
+		max-inline-size: 34ch;
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: light-dark(rgb(250 248 243 / 0.74), rgb(27 25 21 / 0.72));
+	}
+
+	@container (min-width: 560px) {
+		.da2-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@container (min-width: 940px) {
+		.da2 {
+			padding: 3rem 2rem;
+		}
+
+		.da2-grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	/* 3 — paper index: the numbers carry the colour. */
+	.da3 {
+		display: grid;
+		gap: 1.5rem;
+		padding: 2.25rem 1.5rem;
+	}
+
+	.da3-head {
+		display: grid;
+		gap: 0.85rem;
+	}
+
+	.da3-eyebrow {
+		color: var(--color-sage);
+	}
+
+	.da3-eyebrow::before {
+		content: "";
+		inline-size: 1.4rem;
+		block-size: 1px;
+		background: currentColor;
+	}
+
+	.da3-title {
+		max-inline-size: 26ch;
+		font-family: var(--font-serif);
+		font-size: clamp(1.5rem, 4.4cqi, 2.8rem);
+		font-weight: 400;
+		line-height: 1.06;
+		letter-spacing: -0.02em;
+	}
+
+	.da3-lede {
+		max-inline-size: 52ch;
+		font-size: 0.875rem;
+		line-height: 1.55;
+		color: var(--color-ink-muted);
+	}
+
+	.da3-item {
+		display: grid;
+		grid-template-columns: 2rem 1fr;
+		gap: 0.35rem 0.9rem;
+		padding-block: 0.9rem;
+		border-block-start: 1px solid var(--color-border-subtle);
+	}
+
+	.da3-num {
+		color: var(--color-sage);
+	}
+
+	.da3-name {
+		font-family: var(--font-serif);
+		font-size: 1.2rem;
+		line-height: 1.15;
+	}
+
+	.da3-text {
+		grid-column: 2;
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: var(--color-ink-muted);
+	}
+
+	@container (min-width: 720px) {
+		.da3-item {
+			grid-template-columns: 2rem minmax(0, 0.85fr) minmax(0, 1.15fr);
+			align-items: baseline;
+			gap: 0.9rem;
+		}
+
+		.da3-text {
+			grid-column: 3;
+		}
+	}
+</style>
