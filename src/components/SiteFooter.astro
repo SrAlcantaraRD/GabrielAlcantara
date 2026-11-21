@@ -31,14 +31,21 @@ const pachangaHref = localized ? "#proyectos" : "/projects/pachanga-community/";
 	transition:persist={`site-footer-${locale}`}
 	data-locale={locale}
 >
+	<div id="site-footer-contact" class="container footer-contact">
+		<p id="site-footer-contact-eyebrow" class="eyebrow">{t("footer.contact")}</p>
+		<a id="site-footer-contact-email" class="footer-email" href={`mailto:${SITE.email}`}>
+			{SITE.email.split("@")[0]}@<wbr id="site-footer-email-break" />{SITE.email.split("@")[1]}
+		</a>
+		<p id="site-footer-contact-meta" class="footer-contact-meta">
+			<span id="site-footer-contact-dot" class="dot" aria-hidden="true"></span>
+			{t("footer.availability")} · {t("footer.location")}
+		</p>
+	</div>
+
 	<div id="site-footer-container" class="container footer-grid">
 		<div id="site-footer-container-brand" class="footer-brand">
 			<span id="site-footer-brand-name" class="footer-name">{SITE.name}</span>
 			<p id="site-footer-brand-role" class="footer-role">{t("footer.role")}</p>
-			<p id="site-footer-brand-availability" class="footer-availability">
-				<span id="site-footer-availability-dot" class="dot" aria-hidden="true"></span>
-				{t("footer.availability")} · {t("footer.location")}
-			</p>
 		</div>
 
 		<nav id="site-footer-container-col" class="footer-col" aria-label={t("footer.sections")}>
@@ -60,9 +67,8 @@ const pachangaHref = localized ? "#proyectos" : "/projects/pachanga-community/";
 		</div>
 
 		<div id="site-footer-container-col-3" class="footer-col">
-			<span id="site-footer-col-heading-3" class="footer-heading">{t("footer.contact")}</span>
+			<span id="site-footer-col-heading-3" class="footer-heading">{t("footer.social")}</span>
 			<ul id="site-footer-col-ul-3">
-				<li id="site-footer-col-li-6"><a id="site-footer-col-a-6" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
 				{
 					SITE.socials.map((social, i2) => (
 						<li id={`site-footer-col-li-7-${i2}`}>
@@ -82,8 +88,11 @@ const pachangaHref = localized ? "#proyectos" : "/projects/pachanga-community/";
 
 	<div id="site-footer-container-2" class="container footer-bottom">
 		<span id="site-footer-container-span">© {year} {SITE.name}</span>
-		<span id="site-footer-container-meta" class="footer-meta">
-			{companies.length} {t("footer.stages")} · {t("footer.since")} {SITE.careerStart}
+		<span id="site-footer-bottom-end" class="footer-end">
+			<span id="site-footer-container-meta" class="footer-meta">
+				{companies.length} {t("footer.stages")} · {t("footer.since")} {SITE.careerStart}
+			</span>
+			<a id="site-footer-top" class="footer-top" href="#contenido">{t("footer.top")} ↑</a>
 		</span>
 	</div>
 </footer>
@@ -94,10 +103,53 @@ const pachangaHref = localized ? "#proyectos" : "/projects/pachanga-community/";
 		background: var(--color-paper);
 	}
 
+	/* The reference's move: the email is the footer's headline, not a list item. */
+	.footer-contact {
+		display: grid;
+		justify-items: start;
+		gap: 0.85rem;
+		padding-block: 3rem 2.25rem;
+	}
+
+	.footer-email {
+		max-inline-size: 100%;
+		font-family: var(--font-serif);
+		/* On phones the address breaks at the @ and reads as the block's
+		   headline; from 640px it fits on one line again. */
+		font-size: clamp(1.6rem, 8.6vw, 2.6rem);
+		font-weight: 400;
+		line-height: 1.02;
+		letter-spacing: -0.025em;
+		color: var(--color-ink);
+		text-decoration: none;
+		overflow-wrap: normal;
+	}
+
+	@media (min-width: 640px) {
+		.footer-email {
+			font-size: clamp(2rem, 6.8vw, 4.5rem);
+		}
+	}
+
+	.footer-email:hover {
+		color: var(--color-sage);
+	}
+
+	.footer-contact-meta {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-family: var(--font-mono);
+		font-size: 0.625rem;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-ink-faint);
+	}
+
 	.footer-grid {
 		display: grid;
 		gap: 2rem;
-		padding-block: 3rem 2rem;
+		padding-block: 0 2rem;
 	}
 
 	@media (min-width: 768px) {
@@ -142,17 +194,6 @@ const pachangaHref = localized ? "#proyectos" : "/projects/pachanga-community/";
 		font-size: 0.75rem;
 		line-height: 1.7;
 		color: var(--color-ink-muted);
-	}
-
-	.footer-availability {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-		font-family: var(--font-mono);
-		font-size: 0.625rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--color-sage);
 	}
 
 	.dot {
@@ -213,8 +254,9 @@ const pachangaHref = localized ? "#proyectos" : "/projects/pachanga-community/";
 	.footer-bottom {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		justify-content: space-between;
-		gap: 0.5rem;
+		gap: 0.5rem 1.5rem;
 		padding-block: 1.25rem;
 		border-top: 1px solid var(--color-border-subtle);
 		font-family: var(--font-mono);
@@ -222,7 +264,23 @@ const pachangaHref = localized ? "#proyectos" : "/projects/pachanga-community/";
 		color: var(--color-ink-faint);
 	}
 
+	.footer-end {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1.5rem;
+	}
+
 	.footer-meta {
 		letter-spacing: 0.04em;
+	}
+
+	.footer-top {
+		color: var(--color-ink-muted);
+		text-decoration: none;
+	}
+
+	.footer-top:hover {
+		color: var(--color-ink);
 	}
 </style>
