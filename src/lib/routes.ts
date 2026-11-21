@@ -28,6 +28,7 @@ export type RouteView =
 	| "about"
 	| "experience"
 	| "cv"
+	| "cvHr"
 	| "projects"
 	| "blog"
 	| "services"
@@ -52,6 +53,7 @@ const SPANISH_PAGES: { view: RouteView; path: string }[] = [
 	{ view: "about", path: "/about/" },
 	{ view: "experience", path: "/experience/" },
 	{ view: "cv", path: "/cv/" },
+	{ view: "cvHr", path: "/cv-rrhh/" },
 	{ view: "projects", path: "/projects/" },
 	{ view: "blog", path: "/blog/" },
 	{ view: "services", path: "/services/" },

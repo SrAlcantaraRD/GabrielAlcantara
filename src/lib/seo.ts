@@ -46,6 +46,11 @@ export const STATIC_PAGES: PageEntry[] = [
 		summary: "puestos, proyectos y línea temporal",
 	},
 	{ path: "/cv/", label: "CV", summary: "currículum completo en HTML" },
+	{
+		path: "/cv-rrhh/",
+		label: "CV para selección",
+		summary: "versión breve para RRHH, copiable y descargable en PDF",
+	},
 	{ path: "/projects/", label: "Proyectos", summary: "casos de estudio" },
 	{
 		path: "/blog/",

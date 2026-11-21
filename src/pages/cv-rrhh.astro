@@ -1,0 +1,403 @@
+---
+import Layout from "../layouts/Layout.astro";
+import CvActions from "../components/CvActions.astro";
+import {
+	HR_EDUCATION,
+	HR_LANGUAGES,
+	HR_PROFILE,
+	HR_PROJECTS,
+	HR_SKILLS,
+	HR_STAGES,
+} from "../data/cv-rrhh";
+import { YEAR_LABEL } from "../data/cv";
+import { SITE } from "../data/site";
+import { hrCvText } from "../lib/cv-text";
+
+const currentYear = new Date().getFullYear();
+const plainText = hrCvText();
+
+const jsonLd = [
+	{
+		"@type": "ProfilePage",
+		"@id": new URL("/cv-rrhh/", SITE.url).href + "#webpage",
+		url: new URL("/cv-rrhh/", SITE.url).href,
+		name: "CV para selección | Gabriel Alcántara",
+		description:
+			"Currículum de Gabriel Alcántara en formato breve para procesos de selección: perfil, experiencia, competencias, formación e idiomas.",
+		inLanguage: "es-ES",
+		about: { "@id": new URL("/#person", SITE.url).href },
+		mainEntity: { "@id": new URL("/#person", SITE.url).href },
+	},
+];
+---
+
+<Layout
+  title="CV para selección | Gabriel Alcántara"
+  description="Currículum breve de Gabriel Alcántara para procesos de selección: perfil, experiencia por empresa, competencias técnicas, formación e idiomas."
+  type="profile"
+  jsonLd={jsonLd}
+  breadcrumbs={[{ label: "CV", href: "/cv/" }, { label: "Versión para selección" }]}
+>
+  <article id="cv-rrhh" class="cv-rrhh">
+    <header id="cv-rrhh-head" class="cv-rrhh-head">
+      <p id="cv-rrhh-eyebrow" class="eyebrow">Currículum para selección · actualizado {currentYear}</p>
+      <h1 id="cv-rrhh-name" class="display">Gabriel Alcántara</h1>
+      <p id="cv-rrhh-header-role" class="cv-rrhh-role">Ingeniero de software · Arquitecto de soluciones</p>
+      <p id="cv-rrhh-lede" class="lede">{HR_PROFILE}</p>
+      <p id="cv-rrhh-contact" class="cv-rrhh-contact">
+        <a id="cv-rrhh-contact-email" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <span id="cv-rrhh-contact-location">{SITE.location}</span>
+        {SITE.socials.map((social, i) => (
+          <a id={`cv-rrhh-contact-social-${i}`} href={social.href} rel="me">{social.label}</a>
+        ))}
+        <span id="cv-rrhh-contact-range">{YEAR_LABEL}</span>
+      </p>
+      <CvActions
+        text={plainText}
+        fileName="Gabriel-Alcantara-CV-seleccion"
+        note="«Descargar» abre el diálogo de impresión del navegador: elige «Guardar como PDF». «Copiar» guarda esta misma versión en texto plano, lista para pegar en una oferta o en un ATS."
+      >
+        <a id="cv-rrhh-actions-technical" class="btn btn--link" href="/cv/">Versión técnica completa</a>
+      </CvActions>
+    </header>
+
+    <section id="cv-rrhh-experience" class="section" aria-labelledby="cv-rrhh-experience-title">
+      <div id="cv-rrhh-experience-head" class="section-head">
+        <h2 class="section-title" id="cv-rrhh-experience-title">Experiencia profesional</h2>
+        <span id="cv-rrhh-experience-meta" class="section-meta">{HR_STAGES.length} etapas · {YEAR_LABEL}</span>
+      </div>
+      <ol id="cv-rrhh-stages" class="cv-rrhh-stages">
+        {
+          HR_STAGES.map((stage, i) => (
+            <li id={`cv-rrhh-stages-li-${i}`} class="cv-rrhh-stage">
+              <div id={`cv-rrhh-stage-head-${i}`} class="cv-rrhh-stage-head">
+                <h3 id={`cv-rrhh-stage-company-${i}`}>{stage.company}</h3>
+                <span id={`cv-rrhh-stage-period-${i}`} class="cv-rrhh-meta">{stage.period}</span>
+              </div>
+              <p id={`cv-rrhh-stage-role-${i}`} class="cv-rrhh-stage-role">{stage.role}</p>
+              <p id={`cv-rrhh-stage-place-${i}`} class="cv-rrhh-meta">{stage.place}</p>
+              <p id={`cv-rrhh-stage-summary-${i}`} class="cv-rrhh-stage-summary">{stage.summary}</p>
+              <ul id={`cv-rrhh-stage-bullets-${i}`} class="cv-rrhh-bullets">
+                {stage.bullets.map((bullet, k) => (
+                  <li id={`cv-rrhh-bullets-li-${i}-${k}`}>{bullet}</li>
+                ))}
+              </ul>
+              <p id={`cv-rrhh-stage-stack-${i}`} class="cv-rrhh-stack">
+                Tecnologías: {stage.stack}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section id="cv-rrhh-projects" class="section" aria-labelledby="cv-rrhh-projects-title">
+      <div id="cv-rrhh-projects-head" class="section-head">
+        <h2 class="section-title" id="cv-rrhh-projects-title">Proyectos seleccionados</h2>
+        <span id="cv-rrhh-projects-meta" class="section-meta">tres trabajos</span>
+      </div>
+      <ul id="cv-rrhh-projects-list" class="cv-rrhh-projects">
+        {
+          HR_PROJECTS.map((project, i) => (
+            <li id={`cv-rrhh-projects-li-${i}`}>
+              <div id={`cv-rrhh-projects-head-${i}`} class="cv-rrhh-project-head">
+                <h3 id={`cv-rrhh-projects-name-${i}`}>{project.name}</h3>
+                <span id={`cv-rrhh-projects-company-${i}`} class="cv-rrhh-meta">{project.company}</span>
+              </div>
+              <p id={`cv-rrhh-projects-summary-${i}`}>{project.summary}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p id="cv-rrhh-projects-link" class="no-print">
+        <a id="cv-rrhh-projects-link-a" href="/projects/">Casos de estudio completos</a>
+      </p>
+    </section>
+
+    <section id="cv-rrhh-skills" class="section" aria-labelledby="cv-rrhh-skills-title">
+      <h2 class="section-title" id="cv-rrhh-skills-title">Competencias técnicas</h2>
+      <dl id="cv-rrhh-skills-list" class="cv-rrhh-skills">
+        {
+          HR_SKILLS.map((group, i) => (
+            <div id={`cv-rrhh-skill-group-${i}`} class="cv-rrhh-skill-group">
+              <dt id={`cv-rrhh-skill-dt-${i}`}>{group.label}</dt>
+              <dd id={`cv-rrhh-skill-dd-${i}`}>{group.items}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section id="cv-rrhh-education" class="section" aria-labelledby="cv-rrhh-education-title">
+      <h2 class="section-title" id="cv-rrhh-education-title">Formación y certificaciones</h2>
+      <ul id="cv-rrhh-education-list" class="cv-rrhh-education">
+        {
+          HR_EDUCATION.map((item, i) => (
+            <li id={`cv-rrhh-education-li-${i}`}>
+              <span id={`cv-rrhh-education-year-${i}`} class="cv-rrhh-meta">{item.year}</span>
+              <span id={`cv-rrhh-education-body-${i}`}>
+                <strong id={`cv-rrhh-education-title-${i}`}>{item.title}</strong>
+                <span id={`cv-rrhh-education-org-${i}`}> — {item.org}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="cv-rrhh-languages" class="section" aria-labelledby="cv-rrhh-languages-title">
+      <h2 class="section-title" id="cv-rrhh-languages-title">Idiomas y disponibilidad</h2>
+      <dl id="cv-rrhh-languages-list" class="cv-rrhh-languages">
+        {
+          HR_LANGUAGES.map((language, i) => (
+            <div id={`cv-rrhh-language-${i}`}>
+              <dt id={`cv-rrhh-language-dt-${i}`}>{language.label}</dt>
+              <dd id={`cv-rrhh-language-dd-${i}`}>{language.level}</dd>
+            </div>
+          ))
+        }
+        <div id="cv-rrhh-language-availability">
+          <dt id="cv-rrhh-language-availability-dt">Disponibilidad</dt>
+          <dd id="cv-rrhh-language-availability-dd">{SITE.availability} · {SITE.location}</dd>
+        </div>
+      </dl>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .cv-rrhh {
+    display: grid;
+    gap: 2.5rem;
+    max-inline-size: 58rem;
+  }
+
+  .cv-rrhh-head {
+    display: grid;
+    gap: 0.9rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .cv-rrhh-role {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .cv-rrhh-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-ink-muted);
+  }
+
+  .cv-rrhh-contact a {
+    text-decoration-color: var(--color-border);
+  }
+
+  .cv-rrhh-stages {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .cv-rrhh-stage {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.1rem 0 1.1rem 1rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+    border-inline-start: 2px solid var(--color-border);
+  }
+
+  .cv-rrhh-stage-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.2rem 1.25rem;
+  }
+
+  .cv-rrhh-stage-head h3 {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .cv-rrhh-meta {
+    font-family: var(--font-mono);
+    font-size: 0.656rem;
+    color: var(--color-ink-faint);
+  }
+
+  .cv-rrhh-stage-role {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .cv-rrhh-stage-summary {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--color-ink-muted);
+  }
+
+  .cv-rrhh-bullets {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 0.15rem;
+    font-size: 0.78125rem;
+    line-height: 1.65;
+    color: var(--color-ink-muted);
+  }
+
+  .cv-rrhh-bullets li {
+    position: relative;
+    padding-inline-start: 0.85rem;
+  }
+
+  .cv-rrhh-bullets li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.68em;
+    inline-size: 0.3rem;
+    block-size: 1px;
+    background: var(--color-ink-faint);
+  }
+
+  .cv-rrhh-stack {
+    margin-top: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.656rem;
+    line-height: 1.6;
+    color: var(--color-ink-faint);
+  }
+
+  .cv-rrhh-projects {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .cv-rrhh-projects li {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .cv-rrhh-project-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.75rem;
+  }
+
+  .cv-rrhh-project-head h3 {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .cv-rrhh-projects p {
+    font-size: 0.78125rem;
+    line-height: 1.65;
+    color: var(--color-ink-muted);
+  }
+
+  .cv-rrhh-skills {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .cv-rrhh-skill-group {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  @media (min-width: 640px) {
+    .cv-rrhh-skill-group {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      align-items: baseline;
+      gap: 1rem;
+    }
+  }
+
+  .cv-rrhh-skills dt {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+
+  .cv-rrhh-skills dd {
+    margin: 0;
+    font-size: 0.78125rem;
+    line-height: 1.65;
+    color: var(--color-ink-muted);
+  }
+
+  .cv-rrhh-education {
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.78125rem;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+
+  .cv-rrhh-education li {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  @media (min-width: 640px) {
+    .cv-rrhh-education li {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+
+  .cv-rrhh-education strong {
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .cv-rrhh-languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+  }
+
+  .cv-rrhh-languages dt {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+
+  .cv-rrhh-languages dd {
+    margin: 0;
+    font-size: 0.78125rem;
+    color: var(--color-ink-muted);
+  }
+
+  @media print {
+    .cv-rrhh {
+      max-inline-size: none;
+      gap: 1.5rem;
+    }
+
+    .cv-rrhh-head {
+      padding-bottom: 1rem;
+    }
+
+    .cv-rrhh-stage {
+      break-inside: avoid;
+    }
+  }
+</style>
