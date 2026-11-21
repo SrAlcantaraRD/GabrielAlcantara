@@ -28,7 +28,7 @@ const HEADLINE_WORDS = [
 	"aprendiendo",
 	"solucionando",
 	"creciendo",
-	"superando retos",
+	"depurando",
 ] as const;
 
 export const SITE = {
@@ -43,7 +43,7 @@ export const SITE = {
 	headlineWords: HEADLINE_WORDS,
 	headline: HEADLINE_LINES.join(" "),
 	description:
-		"Me llamo Gabriel Alcántara. Llevo quince años diseñando y construyendo soluciones de software: desde entender el problema hasta definir la arquitectura y llevarla a producción, convirtiendo requisitos, a veces ambiguos, en soluciones robustas. He liderado equipos técnicos y gestionado proyectos.",
+		"Me llamo Gabriel Alcántara. Llevo quince años construyendo software: entiendo el problema con quien lo tiene, decido la arquitectura y la llevo a producción, aunque los requisitos lleguen a medias. He liderado equipos técnicos y he gestionado proyectos.",
 	/**
 	 * What search engines and social cards show, not what the page reads: the
 	 * lede runs to 296 characters and every platform cuts it at 160.
@@ -51,7 +51,7 @@ export const SITE = {
 	metaDescription:
 		"Arquitecto de soluciones e ingeniero de software: quince años diseñando sistemas distribuidos, arquitectura orientada a eventos y backend en producción.",
 	statement:
-		"Disfruto construyendo soluciones que reduzcan la complejidad de las personas que los usan, sin crear otra en el proceso.",
+		"Me gusta quitar complejidad a quien usa el software sin devolvérsela a quien lo mantiene.",
 	email: "gabriel@alcantaramoreno.com",
 	location: "Barcelona · remoto",
 	availability: "Disponible",
@@ -147,15 +147,15 @@ export interface Specialty {
 export const SPECIALTIES: Specialty[] = [
 	{
 		title: "Arquitectura de software",
-		body: "Diseño y evolución de sistemas complejos: límites entre dominios, decisiones documentadas y margen real para cambiar.",
+		body: "Dónde acaba un dominio y empieza el siguiente, qué decisiones quedan por escrito y cuánto margen hay para cambiar.",
 	},
 	{
 		title: "Sistemas distribuidos",
-		body: "Servicios, eventos, comunicación y resiliencia. Desacoplar lo que cambia a distinta velocidad sin perder trazabilidad.",
+		body: "Servicios, eventos y qué pasa cuando algo falla. Desacoplar lo que cambia a distinta velocidad sin perder la trazabilidad.",
 	},
 	{
 		title: "Liderazgo técnico",
-		body: "Decisiones de arquitectura, revisión de PRs, PRDs y mentoría para que el equipo avance con criterio propio.",
+		body: "Mentoría sobre PRs y PRDs reales: decidimos la arquitectura juntos y explico el porqué de cada decisión.",
 	},
 	{
 		title: "Automatización industrial",

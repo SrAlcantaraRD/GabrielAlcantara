@@ -30,7 +30,7 @@ const WORDLIST = [
 	"aprendiendo",
 	"solucionando",
 	"creciendo",
-	"superando retos",
+	"depurando",
 ];
 
 describe("shared letter morph", () => {
