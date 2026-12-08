@@ -34,7 +34,7 @@ const pachangaHref = localized ? "#proyectos" : "/projects/pachanga-community/";
 	<div id="site-footer-contact" class="container footer-contact">
 		<p id="site-footer-contact-eyebrow" class="eyebrow">{t("footer.contact")}</p>
 		<a id="site-footer-contact-email" class="footer-email" href={`mailto:${SITE.email}`}>
-			{SITE.email.split("@")[0]}@<wbr id="site-footer-email-break" />{SITE.email.split("@")[1]}
+			{SITE.email}
 		</a>
 		<p id="site-footer-contact-meta" class="footer-contact-meta">
 			<span id="site-footer-contact-dot" class="dot" aria-hidden="true"></span>
@@ -44,7 +44,6 @@ const pachangaHref = localized ? "#proyectos" : "/projects/pachanga-community/";
 
 	<div id="site-footer-container" class="container footer-grid">
 		<div id="site-footer-container-brand" class="footer-brand">
-			<span id="site-footer-brand-name" class="footer-name">{SITE.name}</span>
 			<p id="site-footer-brand-role" class="footer-role">{t("footer.role")}</p>
 		</div>
 
@@ -114,20 +113,21 @@ const pachangaHref = localized ? "#proyectos" : "/projects/pachanga-community/";
 	.footer-email {
 		max-inline-size: 100%;
 		font-family: var(--font-display);
-		/* On phones the address breaks at the @ and reads as the block's
-		   headline; from 640px it fits on one line again. */
-		font-size: clamp(1.6rem, 8.6vw, 2.6rem);
+		/* The address is the block's headline and never wraps, so the size is the
+		   only thing that gives, from a phone's gutter to the widest sheet. */
+		font-size: clamp(1rem, 6.2vw, 2.6rem);
 		font-weight: 400;
 		line-height: 1.02;
 		letter-spacing: -0.025em;
 		color: var(--color-ink);
 		text-decoration: none;
+		white-space: nowrap;
 		overflow-wrap: normal;
 	}
 
 	@media (min-width: 640px) {
 		.footer-email {
-			font-size: clamp(2rem, 6.8vw, 4.5rem);
+			font-size: clamp(2rem, 6.8vw, 4.25rem);
 		}
 	}
 
@@ -181,13 +181,6 @@ const pachangaHref = localized ? "#proyectos" : "/projects/pachanga-community/";
 		gap: 0.7rem;
 		align-content: start;
 		max-inline-size: 24rem;
-	}
-
-	.footer-name {
-		font-family: var(--font-display);
-		font-size: 1.35rem;
-		font-weight: 400;
-		color: var(--color-ink);
 	}
 
 	.footer-role {
