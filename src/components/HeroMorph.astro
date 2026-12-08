@@ -74,12 +74,12 @@ const {
     font-family: var(--font-display);
     /*
      * One line at every viewport, like desktop. The longest possible heading
-     * ("15 years taking on challenges") measures about 11.4em, so dividing the
-     * space left by the gutter by that keeps the stem and the word on the same
-     * guide from 320px up, without a separate mobile composition.
+     * ("15 years taking on challenges") measures about 13em at this weight, so
+     * dividing the space left by the gutter by that keeps the stem and the word
+     * on the same guide from 320px up, without a separate mobile composition.
      */
-    font-size: clamp(1.15rem, calc((100vw - 3rem) / 11.6), 3.7rem);
-    font-weight: 300;
+    font-size: clamp(1.15rem, calc((100vw - 3rem) / 13.4), 3.7rem);
+    font-weight: 500;
     line-height: 1.08;
     letter-spacing: var(--hero-track);
     color: var(--color-ink);
