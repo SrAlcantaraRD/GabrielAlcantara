@@ -25,7 +25,7 @@
 }
 
 .pd-box--soft {
-  fill: light-dark(#fbf9f5, var(--color-paper-warm));
+  fill: light-dark(#fafafa, var(--color-paper-warm));
 }
 
 .pd-box--core {
@@ -85,12 +85,12 @@
 }
 
 .pd-line {
-  stroke: light-dark(#b8b0a3, var(--color-ink-faint));
+  stroke: light-dark(#b3b3b3, var(--color-ink-faint));
   stroke-width: 1.2;
 }
 
 .pd-arrowhead {
-  fill: light-dark(#b8b0a3, var(--color-ink-faint));
+  fill: light-dark(#b3b3b3, var(--color-ink-faint));
 }
 
 .pd-boundary {
