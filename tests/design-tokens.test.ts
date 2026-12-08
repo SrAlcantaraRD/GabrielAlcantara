@@ -80,17 +80,19 @@ describe("design tokens", () => {
 		]);
 	});
 
-	it("keeps the retired serif out of the runtime dependencies", () => {
+	it("ships no retired serif, not even for the social cards", () => {
 		const pkg = JSON.parse(read("package.json")) as {
 			dependencies: Record<string, string>;
 			devDependencies: Record<string, string>;
 		};
 
 		assert.equal(pkg.dependencies["@fontsource/newsreader"], undefined);
+		assert.equal(pkg.devDependencies["@fontsource/newsreader"], undefined);
 		assert.ok(pkg.dependencies["@fontsource-variable/google-sans-flex"]);
-		assert.ok(
-			pkg.devDependencies["@fontsource/newsreader"],
-			"docs/og-image/card.html still reads the Newsreader files from node_modules",
+		assert.match(
+			read("docs/og-image/card.html"),
+			/@fontsource-variable\/google-sans-flex\/files\/google-sans-flex-latin-wght-normal\.woff2/,
+			"the exported card must render in the display family, not a fallback",
 		);
 	});
 
@@ -115,7 +117,7 @@ describe("design tokens", () => {
 	});
 
 	it("keeps the warm neutrals out of the shipped source", () => {
-		for (const file of SOURCES) {
+		for (const file of [...SOURCES, "docs/og-image/card.html"]) {
 			const source = read(file).toLowerCase();
 			for (const hex of WARM_NEUTRALS) {
 				assert.ok(!source.includes(hex), `${file} brings back the warm neutral ${hex}`);

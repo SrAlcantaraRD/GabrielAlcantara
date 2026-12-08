@@ -23,6 +23,8 @@ Rama: `feat/og-image-template`. Runner: `pnpm social:cards` + `pnpm test` + `pnp
 - **S8.** `scripts/social-cards.json` cubre también `/og-image.png`, y detecta la deriva de **texto y de plantilla**: cambiar una entradilla, un título o `card.html` sin volver a exportar hace fallar `pnpm test`. El test comprueba además que cada tarjeta registrada sigue siendo un PNG de 1200×630.
 - **S9.** `docs/og-image/README.md` documenta el bucle completo (previsualizar → editar → exportar → verificar) y el README raíz apunta a él en lugar de describir el generador.
 
+- **S17.** «cambia las og-image» (L14) — la tarjeta adopta el sistema tipográfico vigente del sitio: **Google Sans Flex 500** en el título y Plus Jakarta Sans en la entradilla, con la mono del sitio en las etiquetas micro (dominio y pie) y la paleta neutra del sitio — el antetítulo conserva la sans que documenta el README. Ninguna plantilla de `docs/og-image/` nombra ya a Newsreader; la familia se carga por ruta relativa a `node_modules/@fontsource-variable/google-sans-flex/files/`, como el resto de S2. Se conservan las cinco ranuras de S4, la cota de 34 px de S1 y la uniformidad: si el título a 96 px no cabe en su ranura con la familia nueva, el tamaño del título baja **para las ocho tarjetas a la vez**, al mayor valor que quepa en todas, y nunca por tarjeta.
+
 ## Tasks
 
 - [x] T1 · S1,S3,S4 · inline · `docs/og-image/card.html`
@@ -35,6 +37,7 @@ Rama: `feat/og-image-template`. Runner: `pnpm social:cards` + `pnpm test` + `pnp
 - [x] T8 · S4,S5,S10,S12,S13,S14,S15,S16 · inline · `docs/og-image/card.html`, `docs/og-image/export.mjs`, `scripts/social-cards.mjs`, PNG y manifiesto regenerados, `docs/og-image/README.md`
 - [x] T9 · S3,S4 · inline · `docs/og-image/editor.html` (taller visual) + sección en `docs/og-image/README.md`
 - [x] T10 · S3,S4,S13 · inline · marca, reglas y alineación en `docs/og-image/editor.html`
+- [ ] T11 · S17,S4,S5,S6 · gentle-ai-worker · `docs/og-image/card.html` y `docs/og-image/README.md`, PNG de `public/` y `scripts/social-cards.json` regenerados
 
 ## Slices
 
@@ -253,3 +256,13 @@ en acento (la fila pasa a 64 y los filetes la siguen); título y entradilla
 centrados; antetítulo a la derecha; filete con sangrado 120 y grosor 3; tercera
 regla añadida y quitada; cambio a copy de WebSockets; recarga con el estado
 intacto; `Restaurar base`; cero errores de consola.
+
+### L14 · cambio de requisito: las tarjetas sociales siguen en el serif
+
+> cambia las og-image, lanza un subagente
+
+El sitio dejó Newsreader por Google Sans Flex (L11 fijaba la estética del sitio, y esa estética cambió), pero las tarjetas exportadas seguían renderizando en el serif: son la misma marca, mostrada en un feed. Se migra la plantilla de la tarjeta y se re-exportan los ocho PNG más los iconos.
+
+### L15 · correcciones al cerrar T11
+
+Dos cosas que la plantilla conservaba del diseño retirado y que S17 no nombraba con precisión: la paleta seguía siendo la cálida (`#faf8f5`, `#4f4b47`, `#6f6960`, `#e6e0d6`) y el antetítulo nunca estuvo en la mono — está en la sans del sitio, tal y como lo documenta el README. Se neutraliza la paleta de `card.html` a los mismos valores del sitio y se corrige S17 para que describa la cara que la tarjeta usa de verdad; el antetítulo sigue siendo decisión del dueño, no de esta tarea.

@@ -7,17 +7,9 @@
 /* The three faces the site loads, by relative path so the file opens over
    file:// with no server and no build. */
 @font-face {
-	font-family: "CardSerif";
-	src: url("../../node_modules/@fontsource/newsreader/files/newsreader-latin-300-normal.woff2") format("woff2");
-	font-weight: 300;
-	font-style: normal;
-	font-display: block;
-}
-
-@font-face {
-	font-family: "CardSerif";
-	src: url("../../node_modules/@fontsource/newsreader/files/newsreader-latin-400-normal.woff2") format("woff2");
-	font-weight: 400;
+	font-family: "CardDisplay";
+	src: url("../../node_modules/@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2") format("woff2");
+	font-weight: 1 1000;
 	font-style: normal;
 	font-display: block;
 }
@@ -373,7 +365,7 @@ pre {
 (function () {
 	const FAMILIES = {
 		mono: '"CardMono", ui-monospace, monospace',
-		serif: '"CardSerif", Georgia, "Times New Roman", serif',
+		display: '"CardDisplay", ui-sans-serif, system-ui, sans-serif',
 		sans: '"CardSans", ui-sans-serif, system-ui, sans-serif',
 	};
 
@@ -503,7 +495,7 @@ pre {
 		slots: {
 			domain: { family: "mono", size: 34, weight: 400, tracking: -0.01, lh: 1, upper: false, color: "faint", align: "between", dx: 0, dy: 0 },
 			eyebrow: { family: "mono", size: 34, weight: 400, tracking: 0.14, lh: 1, upper: true, color: "accent", align: "left", dx: 0, dy: 0 },
-			title: { family: "serif", size: 96, weight: 300, tracking: -0.03, lh: 1, upper: false, color: "ink", align: "left", dx: 0, dy: 0 },
+			title: { family: "display", size: 95, weight: 500, tracking: -0.02, lh: 1, upper: false, color: "ink", align: "left", dx: 0, dy: 0 },
 			sub: { family: "sans", size: 34, weight: 400, tracking: -0.005, lh: 1.353, upper: false, color: "muted", align: "left", dx: 0, dy: 0 },
 			foot: { family: "mono", size: 34, weight: 400, tracking: 0.02, lh: 1, upper: false, color: "faint", align: "between", dx: 0, dy: 0 },
 			status: { family: "mono", size: 34, weight: 400, tracking: 0.06, lh: 1, upper: true, color: "sage", dx: 0, dy: 0 },
@@ -718,7 +710,7 @@ pre {
 	${field(`slots.${key}.family`, slot.family, {
 		type: "select",
 		label: "Fuente",
-		options: [["mono", "Mono"], ["serif", "Serif"], ["sans", "Sans"]],
+		options: [["mono", "Mono"], ["display", "Display"], ["sans", "Sans"]],
 	})}
 	${field(`slots.${key}.size`, slot.size, { label: "Tamaño", step: 1 })}
 	${field(`slots.${key}.weight`, slot.weight, { label: "Peso", step: 100 })}

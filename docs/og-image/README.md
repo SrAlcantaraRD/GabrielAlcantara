@@ -8,16 +8,16 @@ the browser, and export when the copy or the layout changes.
 
 ## The one rule
 
-The card is a rigid template: **two faces, two sizes, five slots, one line
-each, nothing reflows.** The faces and colours are the site's own: JetBrains Mono
-for the address and the foot, Plus Jakarta Sans for the lead, the kicker and the
-standfirst.
+The card is a rigid template: **three faces, two sizes, five slots, one line
+each, nothing reflows.** The faces and colours are the site's own: Google Sans
+Flex for the title, Plus Jakarta Sans for the kicker and the standfirst,
+JetBrains Mono for the address and the foot.
 
 | # | Slot | Face | Size | Height | Holds |
 | --- | --- | --- | --- | --- | --- |
 | 1 | domain | mono | 34 px | 40 | the mark, then `gabrielalcantara.com` |
 | 2 | eyebrow | sans | 34 px | 34 | tracked, in the faint ink: category, `Caso de estudio · Company`, place |
-| 3 | title | sans 300 | 88 px | 96 | the name or the headline |
+| 3 | title | Google Sans Flex 500 | 95 px | 96 | the name or the headline |
 | 4 | sub | sans | 34 px | 34 | tracked, in the accent: role or standfirst |
 | 5 | foot | mono | 34 px | 40 | stack or tags on the left, years or date on the right |
 
@@ -31,6 +31,10 @@ line — the copy is edited until it fits, which is why the articles carry their
 `title` and `description`. A case card lists at most three technologies in the
 foot: at 34 px a fourth one runs into the margin.
 
+The title size is shared, not per card: it is the largest one that keeps all
+eight titles inside the column, so a wider family lowers it for the eight at
+once instead of shrinking the one that overruns.
+
 `export.mjs` enforces it. It measures the rendered card and refuses to write a
 PNG when a slot is empty, wraps to a second line, overflows its width, invades
 the 42 px gutter, drops below 34 px, or breaks the rhythm. The lead is the only
@@ -40,8 +44,9 @@ not exactly 1200×630 or heavier than `--max-kb`.
 
 34 px is the floor because the canvas is not what people see: a timeline draws
 the card near 504 px wide, a factor of 0.42, so 34 px arrives on screen at about
-14 px. At 88 px a title fits roughly 23 characters, and in uppercase at 34 px a
-label fits roughly 40 — that is the budget the card copy is written to.
+14 px. At 95 px a title fits about 23 characters — the widest card,
+«WebSockets en operación», lands 9 px inside its column — and in uppercase at
+34 px a label fits roughly 40. That is the budget the card copy is written to.
 
 The accent is the site's terracotta, `#9e4e36`, and it marks the standfirst only:
 the card carries no badge and no second colour.
@@ -79,7 +84,7 @@ measuring ink would make the gaps depend on which words a card happens to use.
 The one exception is the lead's hang. `card.html` measures the first letter's
 side bearing once the face has loaded — `canvas.measureText` reports ink, not
 the box — and hangs the row so the lead's ink reaches the labels' line — 45 px on the
-canvas, `--ink-line`; the exporter allows up to 6 px. The display row stays 96 px although the type is 88,
+canvas, `--ink-line`; the exporter allows up to 6 px. The display row stays 96 px although the type is 95,
 so the three-line block keeps its height and the rhythm is still read on boxes.
 
 ## The loop

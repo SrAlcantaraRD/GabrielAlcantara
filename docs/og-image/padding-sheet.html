@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <title>og-image · padding interno</title>
 <style>
+  @font-face {
+    font-family: "CardDisplay";
+    src: url("../../node_modules/@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2") format("woff2");
+    font-weight: 1 1000;
+    font-style: normal;
+    font-display: block;
+  }
   * { box-sizing: border-box; margin: 0; }
   body {
     width: 1112px;
@@ -14,7 +21,7 @@
     -webkit-font-smoothing: antialiased;
   }
   header { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
-  h1 { font-family: "Newsreader", Georgia, serif; font-weight: 300; font-size: 34px; letter-spacing: -.01em; }
+  h1 { font-family: "CardDisplay", ui-sans-serif, system-ui, sans-serif; font-weight: 500; font-size: 34px; letter-spacing: -.01em; }
   header p, footer { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; color: #6f6960; letter-spacing: .02em; }
   .grid { display: grid; grid-template-columns: repeat(2, 504px); gap: 30px 32px; }
   figure { margin: 0; }

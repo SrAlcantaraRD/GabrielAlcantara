@@ -7,17 +7,9 @@
 /* The same three faces the site loads, by relative path so the file previews
    over file:// with no build step and no inlined data URIs. */
 @font-face {
-	font-family: "CardSerif";
-	src: url("../../node_modules/@fontsource/newsreader/files/newsreader-latin-300-normal.woff2") format("woff2");
-	font-weight: 300;
-	font-style: normal;
-	font-display: block;
-}
-
-@font-face {
-	font-family: "CardSerif";
-	src: url("../../node_modules/@fontsource/newsreader/files/newsreader-latin-400-normal.woff2") format("woff2");
-	font-weight: 400;
+	font-family: "CardDisplay";
+	src: url("../../node_modules/@fontsource-variable/google-sans-flex/files/google-sans-flex-latin-wght-normal.woff2") format("woff2");
+	font-weight: 1 1000;
 	font-style: normal;
 	font-display: block;
 }
@@ -46,12 +38,17 @@
 	 * follow line-height 1, which moves the margin from 104 to 100.
 	 */
 	--slot-label: 34px;
-	/* The lead sets at 88 in a 96 row: the row is the line's height, so the
-	   three-line block keeps its 96 and the type sheds only the empty shoulder. */
-	--slot-title: 88px;
+	/* The lead sets below the 96 row: the row is the line's height, so the
+	   three-line block keeps its 96 and the type sheds only the empty shoulder.
+	   The value is the largest one that fits the widest of the eight titles in
+	   Google Sans Flex 500 — the family the site displays in, which is wider than
+	   the one this card used before, so the size is shared and lowered, never
+	   per card. export.mjs fails the card that overruns. */
+	--slot-title: 95px;
 
 	/* Where the labels' ink lands on the shared column. The lead's side bearing
-	   is several pixels wide at 88px, so the script hangs the row to this line. */
+	   is several pixels wide at the title size, so the script hangs the row to
+	   this line. */
 	--ink-line: 45px;
 
 	/* The masthead row is 40 so the mark fits inside it, not over the rule. The
@@ -101,11 +98,11 @@
 	--logo-size: 40px;
 	--logo-gap: 16px;
 
-	--paper: #faf8f5;
+	--paper: #fafafa;
 	--ink: #1a1a1a;
-	--ink-muted: #4f4b47;
-	--ink-faint: #6f6960;
-	--line: #e6e0d6;
+	--ink-muted: #4c4c4c;
+	--ink-faint: #6b6b6b;
+	--line: #e4e4e4;
 	--accent: #9e4e36;
 	--sage: #3e5c49;
 	--dot: #059669;
@@ -214,18 +211,18 @@ html, body { background: var(--paper); }
 	top: var(--y-title);
 	height: var(--h-title);
 	line-height: var(--h-title);
-	font-family: "CardSans", ui-sans-serif, system-ui, sans-serif;
+	font-family: "CardDisplay", ui-sans-serif, system-ui, sans-serif;
 	font-size: var(--slot-title);
-	font-weight: 300;
+	font-weight: 500;
 	letter-spacing: -.02em;
 	color: var(--ink);
 }
 
 /*
- * The lead's ink, not its box, is what lines up with the labels: at 88px the
- * sans' side bearing pushes the first letter five or six pixels right, and it
- * differs by letter. The script measures that bearing once the face is loaded
- * and hangs the row by it; the exporter caps the overhang.
+ * The lead's ink, not its box, is what lines up with the labels: at this size
+ * the display face's side bearing pushes the first letter several pixels right,
+ * and it differs by letter. The script measures that bearing once the face is
+ * loaded and hangs the row by it; the exporter caps the overhang.
  */
 .lead span { transform: translate(var(--lead-hang, 0px), 0); }
 
