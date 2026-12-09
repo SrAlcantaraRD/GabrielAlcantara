@@ -4,49 +4,49 @@
 			"file": "/og-image.png",
 			"page": "/",
 			"title": "Gabriel Alcántara",
-			"renderHash": "b9aeca4dff659a6eac013066073b2c7133b5bc19aa68df24c3d07fd779c2e154"
+			"renderHash": "07e936fdc1a6e86f1f9e813a6145d7e48b83baaeeb41167ac803691ec275a9d1"
 		},
 		{
 			"file": "/og/nakire-tps.png",
 			"page": "/projects/nakire-tps/",
 			"title": "Nakire TPS",
-			"renderHash": "05742a46994b6ba9c9341dd9b3e2245785cd33f621c48f8e68efbceee3466c67"
+			"renderHash": "92f9e3f43aea54efd3918930d0b971bd221073ef516c09e6241f009b729adc43"
 		},
 		{
 			"file": "/og/bodega-digital.png",
 			"page": "/projects/bodega-digital/",
 			"title": "Bodega Digital",
-			"renderHash": "c9e22a61972c9e37e1b96c2f332fad058fb0dd8473923ceab1e767abcab8be57"
+			"renderHash": "f28c2f39c893d85fbbad78512fef465b55f542ed6c9ff49e50f9e7352135e3b6"
 		},
 		{
 			"file": "/og/pachanga-community.png",
 			"page": "/projects/pachanga-community/",
 			"title": "Pachanga Community",
-			"renderHash": "43b344655163a5292eaccc8fda5a47d48f4cd42bd8cac352e7a44727884e2147"
+			"renderHash": "9f948f8d82c448cee51bd68096fad20762717a4a7f0f2a54acdc55b606958753"
 		},
 		{
 			"file": "/og/ddd-dominios-complejos.png",
 			"page": "/blog/ddd-dominios-complejos/",
 			"title": "Dominios complejos",
-			"renderHash": "4355e64235f15e4575db49c8c8eeb8aea7cf15b901749606ae98918f270ff72e"
+			"renderHash": "f8b954340ab40a62054e60c2f3a81fb10fc940f3da6f2806ae36a320e7a83ea8"
 		},
 		{
 			"file": "/og/websockets-operaciones-tiempo-real.png",
 			"page": "/blog/websockets-operaciones-tiempo-real/",
 			"title": "WebSockets en operación",
-			"renderHash": "ae936e326a94c84b80db244d43be87a46c089f14498477845ee22f70a42f8207"
+			"renderHash": "0c3ad86dd8dc741161663ef51e5f596db0bd0933260ad201234e1b0901880a67"
 		},
 		{
 			"file": "/og/arquitectura-orientada-a-eventos.png",
 			"page": "/blog/arquitectura-orientada-a-eventos/",
 			"title": "Arquitectura por eventos",
-			"renderHash": "1ae3a6b6ab9de1d05ba2e3a40dc8757572abb8d3e080a853b2154ecee99908f7"
+			"renderHash": "117ea7989a9ce9c8ec0d12dde3a61c378b983e3eb0f2893baa8e22c50d62c9f5"
 		},
 		{
 			"file": "/og/lecciones-plataforma-industrial.png",
 			"page": "/blog/lecciones-plataforma-industrial/",
 			"title": "Plataforma conectada",
-			"renderHash": "11b3f059e5dd3e58730cb95ec071a0ad464700814d442d17f50400a6bd2d0a36"
+			"renderHash": "29ba1f4223d549fbb9647d1d4f2d78eda19498cc9f7d1ea19475dd3b8831ef74"
 		}
 	]
 }

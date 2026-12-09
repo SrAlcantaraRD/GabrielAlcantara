@@ -9,15 +9,15 @@ the browser, and export when the copy or the layout changes.
 ## The one rule
 
 The card is a rigid template: **three faces, two sizes, five slots, one line
-each, nothing reflows.** The faces and colours are the site's own: Google Sans
-Flex for the title, Plus Jakarta Sans for the kicker and the standfirst,
+each, nothing reflows.** The faces and colours are the site's own: Space
+Grotesk for the title, Plus Jakarta Sans for the kicker and the standfirst,
 JetBrains Mono for the address and the foot.
 
 | # | Slot | Face | Size | Height | Holds |
 | --- | --- | --- | --- | --- | --- |
 | 1 | domain | mono | 34 px | 40 | the mark, then `gabrielalcantara.com` |
 | 2 | eyebrow | sans | 34 px | 34 | tracked, in the faint ink: category, `Caso de estudio · Company`, place |
-| 3 | title | Google Sans Flex 500 | 95 px | 96 | the name or the headline |
+| 3 | title | Space Grotesk 500 | 92 px | 96 | the name or the headline |
 | 4 | sub | sans | 34 px | 34 | tracked, in the accent: role or standfirst |
 | 5 | foot | mono | 34 px | 40 | stack or tags on the left, years or date on the right |
 

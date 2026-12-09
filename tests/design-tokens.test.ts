@@ -10,11 +10,10 @@ const read = (relative: string) =>
 	fs.readFileSync(path.join(ROOT, relative), "utf8");
 
 /**
- * The display typeface is Google Sans Flex, the family of the owner's Pachanga
- * site, and the paper is neutral. Both decisions are invisible in a single
- * component, so the invariants live here: a warm hex that creeps back, or a
- * weight the serif needed before the swap, would only show up as a page that
- * looks slightly wrong.
+ * The display typeface is Space Grotesk and the paper is neutral. Both
+ * decisions are invisible in a single component, so the invariants live here:
+ * a warm hex that creeps back, or a weight the retired serif needed, would
+ * only show up as a page that looks slightly wrong.
  */
 const walk = (dir: string, extensions: string[], acc: string[] = []): string[] => {
 	for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
@@ -74,9 +73,9 @@ describe("design tokens", () => {
 			.sort();
 
 		assert.deepEqual(imports, [
-			"@fontsource-variable/google-sans-flex",
 			"@fontsource-variable/jetbrains-mono",
 			"@fontsource-variable/plus-jakarta-sans",
+			"@fontsource-variable/space-grotesk",
 		]);
 	});
 
@@ -88,10 +87,10 @@ describe("design tokens", () => {
 
 		assert.equal(pkg.dependencies["@fontsource/newsreader"], undefined);
 		assert.equal(pkg.devDependencies["@fontsource/newsreader"], undefined);
-		assert.ok(pkg.dependencies["@fontsource-variable/google-sans-flex"]);
+		assert.ok(pkg.dependencies["@fontsource-variable/space-grotesk"]);
 		assert.match(
 			read("docs/og-image/card.html"),
-			/@fontsource-variable\/google-sans-flex\/files\/google-sans-flex-latin-wght-normal\.woff2/,
+			/@fontsource-variable\/space-grotesk\/files\/space-grotesk-latin-wght-normal\.woff2/,
 			"the exported card must render in the display family, not a fallback",
 		);
 	});
@@ -109,11 +108,19 @@ describe("design tokens", () => {
 
 		assert.equal([...css.matchAll(/^\t--font-display:/gm)].length, 1);
 
-		for (const selector of [".display", ".section-title", ".lede", ".prose > h2"]) {
+		for (const selector of [".display", ".section-title", ".prose > h2"]) {
 			const rule = rules(css).find((candidate) => candidate.selector === selector);
 			assert.ok(rule, `${selector} is gone`);
 			assert.match(rule.body, /font-family: var\(--font-display\)/, `${selector} lost the display family`);
 		}
+
+		const lede = rules(css).find((candidate) => candidate.selector === ".lede");
+		assert.ok(lede, ".lede is gone");
+		assert.match(
+			lede.body,
+			/font-family: var\(--font-sans\)/,
+			"the lede is running text and must stay in the neutral family",
+		);
 	});
 
 	it("keeps the warm neutrals out of the shipped source", () => {
