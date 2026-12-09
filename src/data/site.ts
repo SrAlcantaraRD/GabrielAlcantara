@@ -164,9 +164,9 @@ export const SPECIALTIES: Specialty[] = [
 ];
 
 export const PRINCIPLES: string[] = [
-	"Entiendo negocio y requisitos antes de elegir tecnología.",
-	"Propongo alternativas y explico sus compromisos.",
-	"Decisiones escritas y límites explícitos.",
+	"Busco entender las necesidades de negocio y sus tiempos.",
+	"Propongo soluciones, busco entender el impacto en negocio y explico las alternativas.",
+	"Decisiones, límites, compromiso y resultados.",
 	"Pruebas sobre el comportamiento real, no sobre la intención.",
 ];
 
