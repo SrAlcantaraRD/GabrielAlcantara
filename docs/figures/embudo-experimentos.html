@@ -47,7 +47,7 @@
 
 <body>
   <div id="canvas" role="img"
-    aria-label="Embudo de experimentos: diez ideas construidas, cinco tras el dogfooding, dos o tres en un grupo pequeño y una en un test A/B">
+    aria-label="Embudo de experimentos: de 10 experimentos, 5 pasan mi criterio, 2 o 3 siguen en pruebas en grupo y 1 llega a un test A/B">
     <svg id="art" width="640" height="430" viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg"></svg>
   </div>
   <script>
@@ -231,9 +231,9 @@
        descending guides showing where the ideas fall out. */
     const ROWS = [
       { label: "10 experimentos", squares: 10, square: 12, gap: 8, baseline: 70, top: 80 },
-      { label: "5 pasan mi criterio", squares: 5, square: 12, gap: 8, baseline: 144, top: 154 },
-      { label: "2-3 en un grupo pequeño", squares: 3, square: 12, gap: 8, baseline: 218, top: 228 },
-      { label: "1 para test A/B", squares: 1, square: 26, gap: 8, baseline: 296, top: 306 },
+      { label: "mi criterio", squares: 5, square: 12, gap: 8, baseline: 144, top: 154 },
+      { label: "pruebas en grupo", squares: 3, square: 12, gap: 8, baseline: 218, top: 228 },
+      { label: "test A/B", squares: 1, square: 26, gap: 8, baseline: 296, top: 306 },
     ];
 
     const MIDDLE = 320;
@@ -285,9 +285,9 @@
     });
 
     caption(360, [
-      "Gracias a LaIA, ahora puedo realizar más experimentos",
-      "filtrar con criterio sobre cuál tiene más impacto",
-      "y en las pruebas con cinco usuarios.",
+      "Con LaIA el coste de explorar caminos se reduce:",
+      "pruebo diez, cinco pasan mi criterio, dos o tres los pruebo",
+      "con un grupo pequeño y uno lo llevo al test A/B.",
     ]);
 
     window.__figure = {

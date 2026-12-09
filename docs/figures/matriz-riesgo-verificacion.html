@@ -46,7 +46,7 @@
 </head>
 
 <body>
-  <div id="canvas" role="img" aria-label="Matriz de riesgo y verificabilidad con una celda destacada: tu tiempo humano">
+  <div id="canvas" role="img" aria-label="Matriz de riesgo y verificabilidad: voy por lotes, paso a paso y observo, reviso evidencias, y una celda destacada, mi tiempo y criterio">
     <svg id="art" width="640" height="430" viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg"></svg>
   </div>
   <script>
@@ -247,7 +247,7 @@
     squares(230, 94.5, 3, { size: 12, gap: 7 });
     squares(230, 113.5, 3, { size: 12, gap: 7 });
     squares(230, 132.5, 3, { size: 12, gap: 7 });
-    text(255, 161.5, "por lotes", { anchor: "middle" });
+    text(255, 161.5, "voy por lotes", { anchor: "middle" });
 
     /* hard to verify, low risk: two can be let loose, one stays a sketch */
     squares(456, 113.5, 2, { size: 12, gap: 7 });
@@ -269,9 +269,9 @@
 
     /* hard to verify, high risk: the cell that costs a person's attention */
     box(384, 223.5, 194, 80, { fill: PEACH, width: 1.2, overshoot: 2.6 });
-    text(481, 268, "tiempo y criterio", { fill: ACCENT, anchor: "middle" });
+    text(481, 268, "mi tiempo y criterio", { fill: ACCENT, anchor: "middle" });
 
-    caption(372, ["Delego según el riesgo y por fácilidad al verificarlo.", "Poco foco en lo que mayor valor aporto."]);
+    caption(372, ["Delego según el riesgo y lo fácil de verificar.", "Poco foco en lo que mayor valor aporto."]);
 
     window.__figure = {
       seed: SEED,
