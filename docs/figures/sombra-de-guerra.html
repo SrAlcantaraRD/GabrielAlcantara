@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>figura · sombra de guerra</title>
+<style>
+@font-face {
+	font-family: "SketchMono";
+	src: url("../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+	font-weight: 100 800;
+	font-style: normal;
+	font-display: block;
+}
+
+:root {
+	--paper: #f7f5ee;
+	--ink: #3b3a35;
+	--muted: #8b8478;
+	--hairline: #b9b3a5;
+	--ghost: #a8a196;
+	--accent: #bf5b2b;
+	--peach: #f0dccd;
+}
+
+html,
+body {
+	margin: 0;
+	background: var(--paper);
+}
+
+#canvas {
+	width: 640px;
+	height: 430px;
+	overflow: hidden;
+	background: var(--paper);
+}
+
+#canvas svg {
+	display: block;
+	font-family: "SketchMono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+</style>
+</head>
+<body>
+<div id="canvas" role="img" aria-label="Un mapa con niebla: lo que no he explorado, lo que exploré y sólo recuerdo, y lo que veo ahora.">
+	<svg id="art" width="640" height="430" viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg"></svg>
+</div>
+<script>
+/* Every coordinate here is a seed for the pencil, not a fixed value: the same
+   seed redraws the same wobble on every export. */
+const SEED = 0x3d17c4a9;
+
+const PAPER = "#f7f5ee";
+const INK = "#3b3a35";
+const MUTED = "#8b8478";
+const HAIRLINE = "#b9b3a5";
+const GHOST = "#a8a196";
+const ACCENT = "#bf5b2b";
+const PEACH = "#f0dccd";
+
+const art = document.getElementById("art");
+
+function seeded(seed) {
+	let state = seed >>> 0;
+	return () => {
+		state = (state + 0x6d2b79f5) >>> 0;
+		let t = state;
+		t = Math.imul(t ^ (t >>> 15), t | 1);
+		t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
+}
+
+const wobble = seeded(SEED);
+const around = (amount) => (wobble() * 2 - 1) * amount;
+const px = (value) => Math.round(value * 100) / 100;
+
+function node(name, attributes) {
+	const element = document.createElementNS("http://www.w3.org/2000/svg", name);
+	for (const [key, value] of Object.entries(attributes)) {
+		if (value !== null && value !== undefined) element.setAttribute(key, value);
+	}
+	art.append(element);
+	return element;
+}
+
+function smooth(points) {
+	let d = `M${px(points[0][0])} ${px(points[0][1])}`;
+	for (let index = 1; index < points.length - 1; index += 1) {
+		const [cx, cy] = points[index];
+		const [nx, ny] = points[index + 1];
+		d += `Q${px(cx)} ${px(cy)} ${px((cx + nx) / 2)} ${px((cy + ny) / 2)}`;
+	}
+	const [lx, ly] = points[points.length - 1];
+	return `${d} L${px(lx)} ${px(ly)}`;
+}
+
+/* The two ends run past their targets, so every stroke starts and lands a
+   little outside its own geometry. */
+function pencil(x1, y1, x2, y2, { amplitude = 0.6, overshoot = 2.4 } = {}) {
+	const length = Math.hypot(x2 - x1, y2 - y1) || 1;
+	const ux = (x2 - x1) / length;
+	const uy = (y2 - y1) / length;
+	const from = -wobble() * overshoot;
+	const to = length + wobble() * overshoot;
+	const steps = Math.max(2, Math.round(length / 16));
+	const points = [];
+	for (let step = 0; step <= steps; step += 1) {
+		const along = from + ((to - from) * step) / steps;
+		const across = step === 0 || step === steps ? 0 : around(amplitude);
+		points.push([x1 + ux * along - uy * across, y1 + uy * along + ux * across]);
+	}
+	return smooth(points);
+}
+
+function line(x1, y1, x2, y2, {
+	stroke: color = INK,
+	width = 1.2,
+	dash = null,
+	amplitude = 0.6,
+	overshoot = 2.4,
+} = {}) {
+	return node("path", {
+		d: pencil(x1, y1, x2, y2, { amplitude, overshoot }),
+		fill: "none",
+		stroke: color,
+		"stroke-width": width,
+		"stroke-linecap": "round",
+		"stroke-dasharray": dash,
+	});
+}
+
+function curve(control, { stroke: color = INK, width = 1.4, amplitude = 0.55 } = {}) {
+	const at = (t) => {
+		const u = 1 - t;
+		const weights = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+		return control.reduce(
+			([x, y], [cx, cy], index) => [
+				x + cx * weights[index],
+				y + cy * weights[index],
+			],
+			[0, 0],
+		);
+	};
+	const points = [];
+	for (let step = 0; step <= 24; step += 1) {
+		const [x, y] = at(step / 24);
+		const drift = step === 0 || step === 24 ? 0 : around(amplitude);
+		points.push([x + drift, y + around(amplitude)]);
+	}
+	return node("path", {
+		d: smooth(points),
+		fill: "none",
+		stroke: color,
+		"stroke-width": width,
+		"stroke-linecap": "round",
+	});
+}
+
+/* A closed hand-drawn loop: the two borders and every pebble come back to their
+   first point, so no shape closes on a corner. */
+function loop(points, { stroke: color = INK, width = 1.2, fill = null, fillOpacity = 1, amplitude = 0.4, dash = null } = {}) {
+	const drawn = points.map(([x, y]) => [x + around(amplitude), y + around(amplitude)]);
+	const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+	const last = drawn[drawn.length - 1];
+	const [startX, startY] = mid(last, drawn[0]);
+	let d = `M${px(startX)} ${px(startY)}`;
+	drawn.forEach(([x, y], index) => {
+		const [nx, ny] = mid(drawn[index], drawn[(index + 1) % drawn.length]);
+		d += `Q${px(x)} ${px(y)} ${px(nx)} ${px(ny)}`;
+	});
+	if (fill) {
+		node("path", {
+			d: `${d}Z`,
+			fill,
+			"fill-opacity": fillOpacity === 1 ? null : fillOpacity,
+			stroke: "none",
+		});
+	}
+	return node("path", {
+		d: `${d}Z`,
+		fill: "none",
+		stroke: color,
+		"stroke-width": width,
+		"stroke-linecap": "round",
+		"stroke-dasharray": dash,
+	});
+}
+
+function text(x, y, content, {
+	size = 13,
+	fill = INK,
+	anchor = "start",
+	tracking = 0.08,
+	role = null,
+} = {}) {
+	const element = node("text", {
+		x: px(x),
+		y: px(y),
+		fill,
+		"font-size": size,
+		"letter-spacing": px(size * tracking),
+		"text-anchor": anchor,
+		"data-role": role,
+	});
+	element.textContent = content;
+}
+
+function caption(ruleY, phrases) {
+	line(40, ruleY, 600, ruleY, { stroke: HAIRLINE, width: 0.9, amplitude: 0.45, overshoot: 1.4 });
+	phrases.forEach((phrase, index) => {
+		text(40, ruleY + 21 + index * 15, phrase, {
+			size: 11.5,
+			fill: MUTED,
+			tracking: 0.05,
+			role: "caption",
+		});
+	});
+}
+
+/* --- the figure ------------------------------------------------------- */
+
+/* A closed contour around a centre, with fixed lobes and a tremble that comes
+   from the seed: the border never repeats and never leaves its box. */
+function contour({ cx, cy, rx, ry, steps, lobes, amplitude = 0.4 }) {
+	const points = [];
+	for (let step = 0; step < steps; step += 1) {
+		const angle = (step / steps) * Math.PI * 2;
+		const lobe = lobes(angle);
+		points.push([
+			cx + Math.cos(angle) * rx * lobe + around(amplitude),
+			cy + Math.sin(angle) * ry * lobe + around(amplitude),
+		]);
+	}
+	return points;
+}
+
+function contains(polygon, x, y) {
+	let hit = false;
+	for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i, i += 1) {
+		const [xi, yi] = polygon[i];
+		const [xj, yj] = polygon[j];
+		if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+	}
+	return hit;
+}
+
+/* What the map showed once: the explored region ends on this border, and past it
+   the paper is only fog. */
+const KNOWN = contour({
+	cx: 236,
+	cy: 212,
+	rx: 198,
+	ry: 99,
+	steps: 46,
+	lobes: (angle) => 1 + 0.06 * Math.sin(3 * angle + 1.4) + 0.035 * Math.sin(5 * angle + 2.2),
+});
+
+/* What the map shows right now: a smaller edge that crosses the explored border
+   and reaches into the fog, because whoever is looking there is standing on it. */
+const SIGHT = contour({
+	cx: 330,
+	cy: 200,
+	rx: 82,
+	ry: 66,
+	steps: 40,
+	lobes: (angle) => 1 + 0.05 * Math.sin(3 * angle + 2.1) + 0.03 * Math.sin(4 * angle + 0.7),
+});
+
+/* The one label that lives in the fog needs a hole in the hatch around it. */
+const CLEARINGS = [{ left: 446, top: 76, right: 616, bottom: 108 }];
+const cleared = (x, y) =>
+	CLEARINGS.some((zone) => x > zone.left && x < zone.right && y > zone.top && y < zone.bottom);
+
+const seen = (x, y) => contains(KNOWN, x, y) || contains(SIGHT, x, y);
+
+loop(SIGHT, { fill: PEACH, fillOpacity: 0.62, stroke: ACCENT, width: 1.5, amplitude: 0.5, dash: "7 6" });
+
+/* The fog is everything the map has never shown: short diagonal marks that leave
+   the paper between them. */
+for (let row = 0, y = 74; y <= 352; row += 1, y += 19) {
+	for (let x = 24 + (row % 2) * 10.5; x <= 616; x += 21) {
+		const nearX = x + around(5);
+		const nearY = y + around(5);
+		if (seen(nearX, nearY) || cleared(nearX, nearY)) continue;
+		if (seen(nearX + 8, nearY + 7) || cleared(nearX + 8, nearY + 7)) continue;
+		line(nearX, nearY, nearX + 8, nearY + 7, {
+			stroke: GHOST,
+			width: 0.9,
+			amplitude: 0.2,
+			overshoot: 0.5,
+		});
+	}
+}
+
+loop(KNOWN, { width: 1.9, amplitude: 1.3 });
+
+/* Forest: one vertical trunk and a rounded crown drawn as a closed loop, so a
+   tree cannot be read as a figure standing on the map. */
+function tree(x, ground, height) {
+	const crownY = ground - height * 0.62;
+	const radius = height * 0.3;
+	line(x, ground, x, crownY + radius * 0.5, { width: 1.6, amplitude: 0.6, overshoot: 1.4 });
+	const crown = [];
+	for (let step = 0; step < 9; step += 1) {
+		const angle = (step / 9) * Math.PI * 2;
+		const bite = 1 + around(0.12);
+		crown.push([x + Math.cos(angle) * radius * bite, crownY + Math.sin(angle) * radius * bite]);
+	}
+	loop(crown, { width: 1.3, fill: INK, fillOpacity: 0.05, amplitude: 0.5 });
+	curve(
+		[
+			[x - radius * 0.4, crownY + radius * 0.1],
+			[x - radius * 0.1, crownY - radius * 0.5],
+			[x + radius * 0.25, crownY - radius * 0.35],
+			[x + radius * 0.35, crownY + radius * 0.2],
+		],
+		{ width: 0.9, amplitude: 0.3 },
+	);
+}
+
+/* What the map remembers the forests looked like the last time somebody walked
+   past them. Nothing here is news. */
+tree(146, 238, 68);
+tree(172, 240, 56);
+tree(198, 238, 62);
+
+/* Gold: a pile of five rounded nuggets, each with one inner facet and a couple of
+   dots, enough to read as ore and not as stones on a path. */
+function pebble(cx, cy, rx, ry) {
+	const points = [];
+	for (let step = 0; step < 12; step += 1) {
+		const angle = (step / 12) * Math.PI * 2;
+		const bite = 1 + around(0.1);
+		points.push([cx + Math.cos(angle) * rx * bite, cy + Math.sin(angle) * ry * bite]);
+	}
+	loop(points, { width: 1.3, fill: INK, fillOpacity: 0.06, amplitude: 0.3 });
+	curve(
+		[
+			[cx - rx * 0.5, cy + ry * 0.15],
+			[cx - rx * 0.15, cy - ry * 0.45],
+			[cx + rx * 0.25, cy - ry * 0.3],
+			[cx + rx * 0.45, cy + ry * 0.2],
+		],
+		{ width: 0.9, amplitude: 0.3 },
+	);
+}
+
+/* The only thing that is news: the ore the scout is looking at, inside the edge
+   that is still open. */
+pebble(316, 168, 13, 9);
+pebble(342, 164, 12.5, 8.5);
+pebble(330, 182, 11, 8);
+for (const [dotX, dotY] of [[309, 175], [347, 172], [324, 187]]) {
+	node("circle", { cx: px(dotX), cy: px(dotY), r: 1.2, fill: INK, stroke: "none" });
+}
+
+text(320, 50, "lo que vi no es lo que hay", { size: 13.5, anchor: "middle" });
+text(112, 278, "lo último que vi", { fill: MUTED });
+text(536, 98, "aquí no he estado", { fill: MUTED, anchor: "middle" });
+text(330, 226, "lo que veo ahora", { fill: ACCENT, anchor: "middle", size: 12.5, tracking: 0.06 });
+
+caption(370, [
+	"Fuera de mi vista el mapa no es noticia: repite lo que vi una vez.",
+	"Vuelvo a mirar el terreno donde voy a decidir, no el mapa entero.",
+]);
+
+window.__figure = {
+	seed: SEED,
+	width: 640,
+	height: 430,
+	palette: { PAPER, INK, MUTED, HAIRLINE, GHOST, ACCENT, PEACH },
+};
+window.__figureReady = true;
+</script>
+</body>
+</html>
