@@ -3,10 +3,12 @@
  * tools he reaches for, the numbered disciplines and the working criteria.
  *
  * Every claim comes from `cv.ts` or `site.ts`; when a line names a project,
- * that project is in `cv.ts`. The criteria reuse the same `PRINCIPLES` the
- * about page lists, so the two pages cannot disagree.
+ * that project is in `cv.ts`. Each criterion names its stage and what the client
+ * holds when the stage closes, so the block describes the work instead of a
+ * generic numbered process. The four principles on the about page are the same
+ * stance in a shorter form, not the same sentences: the stage titles carry the
+ * detail that belongs to a delivery.
  */
-import { PRINCIPLES } from "./site.ts";
 
 export interface ColumnGroup {
 	label: string;
@@ -99,17 +101,42 @@ export const TOOLKIT: ColumnGroup[] = [
 	},
 ];
 
-const CRITERIA_BODIES = [
-	"Antes de abrir el editor pregunto cómo se hace hoy el trabajo: quien lo hace describe el requisito mejor que el ticket.",
-	"Propongo más de un camino y explico qué gana y qué cuesta cada uno. Decidir es elegir un compromiso, no encontrar la opción perfecta.",
-	"Cada decisión queda con su alternativa descartada, para discutir el contexto dentro de un año y no la memoria.",
-	"Las pruebas corren contra la carretilla, el PLC y el lector RFID de verdad: un mock no dice si el almacén aguanta el turno.",
+const CRITERIA_STAGES = [
+	{
+		stage: "Requisito",
+		title: "Busco entender las necesidades de negocio",
+		body: "Y si he de decir «ESO NO ES un problema prioritario», lo digo y lo explico con números: afecta al 3% de los usuarios, pero X afecta al 1%, que es el 5% de la facturación.",
+		deliverable: "Soluciones y caminos plausibles.",
+	},
+	{
+		stage: "Opciones",
+		title: "Propongo alternativas y explico sus costes, compromisos y expectativas.",
+		body: "Por lo general son varias las soluciones, y me gusta integrar el pensamiento de los más alejados al problema: son nuevas perspectivas.",
+		deliverable:
+			"Dos o tres caminos con lo que gana y lo que cuesta cada uno, y el que recomiendo. Ahora, con LaIA (así llamo a la IA), se pueden hacer 10 experimentos.",
+	},
+	{
+		stage: "Decisión",
+		title: "Decisiones, límites, compromiso y resultados",
+		body: "Buscamos el número y el impacto en negocio: si no se mide el antes, no se puede decir el después ni valorarlo.",
+		deliverable: "La decisión con el número y el impacto esperado.",
+	},
+	{
+		stage: "Verificación",
+		title: "Pruebas A/B partiendo de sandboxes al entorno real.",
+		body: "Las pruebas corren contra la carretilla, el PLC y el lector RFID: un mock no dice si el almacén aguanta el turno.",
+		deliverable: "El número medido: el impacto contra el esperado.",
+	},
 ];
 
-export const CRITERIA = PRINCIPLES.map((title, index) => ({
-	title,
-	body: CRITERIA_BODIES[index],
-}));
+export const CRITERIA = CRITERIA_STAGES;
+
+export const CRITERIA_CASE = {
+	label: "Un caso",
+	body: "Bodega Digital: un servicio por familia de dispositivo —carretilla, PLC, LED, cámara— con adaptadores según modelo y protocolo, y las pruebas corriendo sobre la instalación.",
+	href: "/experience/",
+	linkLabel: "Ver la trayectoria",
+};
 
 export const DISCIPLINES_TITLE =
 	"Me interesa la arquitectura cuando se hace cargo de lo que pasa después.";

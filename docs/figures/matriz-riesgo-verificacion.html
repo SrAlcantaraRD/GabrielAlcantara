@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <title>figura · matriz riesgo × verificabilidad</title>
+  <style>
+    /* The artboard opens straight from disk over file://; the relative woff2 path
+   resolves both there and when the exporter serves the repo over http. */
+    @font-face {
+      font-family: "SketchMono";
+      src: url("../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 800;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --paper: #f7f5ee;
+      --ink: #3b3a35;
+      --muted: #8b8478;
+      --hairline: #b9b3a5;
+      --ghost: #a8a196;
+      --accent: #bf5b2b;
+      --peach: #f0dccd;
+    }
+
+    html,
+    body {
+      margin: 0;
+      background: var(--paper);
+    }
+
+    #canvas {
+      width: 640px;
+      height: 430px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    #canvas svg {
+      display: block;
+      font-family: "SketchMono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="canvas" role="img" aria-label="Matriz de riesgo y verificabilidad con una celda destacada: tu tiempo humano">
+    <svg id="art" width="640" height="430" viewBox="0 0 640 430" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <script>
+    /* Every coordinate in this file is a seed for the pencil, not a fixed value:
+       the same seed redraws the same wobble on every export. */
+    const SEED = 0x7f3a11c5;
+
+    const PAPER = "#f7f5ee";
+    const INK = "#3b3a35";
+    const MUTED = "#8b8478";
+    const HAIRLINE = "#b9b3a5";
+    const GHOST = "#a8a196";
+    const ACCENT = "#bf5b2b";
+    const PEACH = "#f0dccd";
+
+    const art = document.getElementById("art");
+
+    function seeded(seed) {
+      let state = seed >>> 0;
+      return () => {
+        state = (state + 0x6d2b79f5) >>> 0;
+        let t = state;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    const wobble = seeded(SEED);
+    const around = (amount) => (wobble() * 2 - 1) * amount;
+    const px = (value) => Math.round(value * 100) / 100;
+
+    function node(name, attributes) {
+      const element = document.createElementNS("http://www.w3.org/2000/svg", name);
+      for (const [key, value] of Object.entries(attributes)) {
+        if (value !== null && value !== undefined) element.setAttribute(key, value);
+      }
+      art.append(element);
+      return element;
+    }
+
+    /* Quadratic curves through wandering points: the straight edges stay readable
+       while the pencil hand shows. */
+    function smooth(points) {
+      let d = `M${px(points[0][0])} ${px(points[0][1])}`;
+      for (let index = 1; index < points.length - 1; index += 1) {
+        const [cx, cy] = points[index];
+        const [nx, ny] = points[index + 1];
+        d += `Q${px(cx)} ${px(cy)} ${px((cx + nx) / 2)} ${px((cy + ny) / 2)}`;
+      }
+      const [lx, ly] = points[points.length - 1];
+      return `${d} L${px(lx)} ${px(ly)}`;
+    }
+
+    /* The two ends run past their targets, so every rectangle closes with crossed
+       corners instead of a joined vertex. */
+    function pencil(x1, y1, x2, y2, { amplitude = 0.6, overshoot = 2.4 } = {}) {
+      const length = Math.hypot(x2 - x1, y2 - y1) || 1;
+      const ux = (x2 - x1) / length;
+      const uy = (y2 - y1) / length;
+      const from = -wobble() * overshoot;
+      const to = length + wobble() * overshoot;
+      const steps = Math.max(2, Math.round(length / 16));
+      const points = [];
+      for (let step = 0; step <= steps; step += 1) {
+        const along = from + ((to - from) * step) / steps;
+        const across = step === 0 || step === steps ? 0 : around(amplitude);
+        points.push([x1 + ux * along - uy * across, y1 + uy * along + ux * across]);
+      }
+      return smooth(points);
+    }
+
+    function line(x1, y1, x2, y2, {
+      stroke: color = INK,
+      width = 1.2,
+      dash = null,
+      amplitude = 0.6,
+      overshoot = 2.4,
+    } = {}) {
+      return node("path", {
+        d: pencil(x1, y1, x2, y2, { amplitude, overshoot }),
+        fill: "none",
+        stroke: color,
+        "stroke-width": width,
+        "stroke-linecap": "round",
+        "stroke-dasharray": dash,
+      });
+    }
+
+    function box(x, y, width, height, {
+      stroke: color = INK,
+      width: weight = 1.2,
+      dash = null,
+      fill = null,
+      fillOpacity = 1,
+      amplitude = 0.5,
+      overshoot = 2.2,
+      tilt = 0.006,
+    } = {}) {
+      const angle = around(tilt);
+      const centerX = x + width / 2;
+      const centerY = y + height / 2;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      const corners = [
+        [x, y],
+        [x + width, y],
+        [x + width, y + height],
+        [x, y + height],
+      ].map(([cornerX, cornerY]) => {
+        const dx = cornerX - centerX + around(0.9);
+        const dy = cornerY - centerY + around(0.9);
+        return [centerX + dx * cos - dy * sin, centerY + dx * sin + dy * cos];
+      });
+      if (fill) {
+        const outline = corners
+          .map(([cornerX, cornerY], index) => `${index ? "L" : "M"}${px(cornerX)} ${px(cornerY)}`)
+          .join("");
+        node("path", {
+          d: `${outline}Z`,
+          fill,
+          "fill-opacity": fillOpacity === 1 ? null : fillOpacity,
+          stroke: "none",
+        });
+      }
+      for (let index = 0; index < 4; index += 1) {
+        const [ax, ay] = corners[index];
+        const [bx, by] = corners[(index + 1) % 4];
+        line(ax, ay, bx, by, { stroke: color, width: weight, dash, amplitude, overshoot });
+      }
+    }
+
+    function text(x, y, content, {
+      size = 13,
+      fill = INK,
+      anchor = "start",
+      tracking = 0.08,
+      role = null,
+    } = {}) {
+      const element = node("text", {
+        x: px(x),
+        y: px(y),
+        fill,
+        "font-size": size,
+        "letter-spacing": px(size * tracking),
+        "text-anchor": anchor,
+        "data-role": role,
+      });
+      element.textContent = content;
+    }
+
+    function squares(x, y, count, { size = 12, gap = 7, dash = null, stroke: color = INK, fill = INK, fillOpacity = 0.05, ...rest } = {}) {
+      for (let index = 0; index < count; index += 1) {
+        box(x + index * (size + gap), y, size, size, {
+          width: 0.9,
+          stroke: color,
+          dash,
+          fill,
+          fillOpacity,
+          amplitude: 0.3,
+          overshoot: 1.5,
+          tilt: 0.02,
+          ...rest,
+        });
+      }
+    }
+
+    function check(x, y, size) {
+      line(x, y + size * 0.55, x + size * 0.38, y + size * 0.94, { width: 1.3, amplitude: 0.25, overshoot: 1.4 });
+      line(x + size * 0.32, y + size * 0.88, x + size, y + size * 0.04, { width: 1.3, amplitude: 0.35, overshoot: 1.6 });
+    }
+
+    function caption(ruleY, phrases) {
+      line(40, ruleY, 600, ruleY, { stroke: HAIRLINE, width: 0.9, amplitude: 0.45, overshoot: 1.4 });
+      phrases.forEach((phrase, index) => {
+        text(40, ruleY + 21 + index * 20, phrase, {
+          size: 12,
+          fill: MUTED,
+          tracking: 0.2,
+          role: "caption",
+        });
+      });
+    }
+
+    const GRID = { x: 142, y: 70, width: 452, height: 258 };
+    const SPLIT = { x: 368, y: 199 };
+
+    box(GRID.x, GRID.y, GRID.width, GRID.height, { width: 1.25, overshoot: 3, amplitude: 0.55 });
+    line(SPLIT.x, GRID.y, SPLIT.x, GRID.y + GRID.height, { overshoot: 3 });
+    line(GRID.x, SPLIT.y, GRID.x + GRID.width, SPLIT.y, { overshoot: 3 });
+
+    text(255, 52, "fácil de verificar", { fill: MUTED, anchor: "middle" });
+    text(481, 52, "difícil de verificar", { fill: MUTED, anchor: "middle" });
+    text(136, 139, "riesgo bajo", { fill: MUTED, anchor: "end" });
+    text(136, 268, "riesgo alto", { fill: MUTED, anchor: "end" });
+
+    /* easy to verify, low risk: a batch of nine, cheap to check */
+    squares(230, 94.5, 3, { size: 12, gap: 7 });
+    squares(230, 113.5, 3, { size: 12, gap: 7 });
+    squares(230, 132.5, 3, { size: 12, gap: 7 });
+    text(255, 161.5, "por lotes", { anchor: "middle" });
+
+    /* hard to verify, low risk: two can be let loose, one stays a sketch */
+    squares(456, 113.5, 2, { size: 12, gap: 7 });
+    box(456 + 2 * 19, 113.5, 12, 12, {
+      stroke: GHOST,
+      width: 1,
+      dash: "3 2",
+      fill: null,
+      amplitude: 0.3,
+      overshoot: 1.5,
+      tilt: 0.02,
+    });
+    text(481, 142.5, "paso a paso y observo", { anchor: "middle" });
+
+    /* easy to verify, high risk: three, each one backed by evidence */
+    squares(230, 242.5, 3, { size: 12, gap: 7 });
+    [230, 249, 268].forEach((x) => check(x + 1.8, 243.5, 8.5));
+    text(255, 271.5, "reviso evidencias", { anchor: "middle" });
+
+    /* hard to verify, high risk: the cell that costs a person's attention */
+    box(384, 223.5, 194, 80, { fill: PEACH, width: 1.2, overshoot: 2.6 });
+    text(481, 268, "tiempo y criterio", { fill: ACCENT, anchor: "middle" });
+
+    caption(372, ["Delego según el riesgo y por fácilidad al verificarlo.", "Poco foco en lo que mayor valor aporto."]);
+
+    window.__figure = {
+      seed: SEED,
+      width: 640,
+      height: 430,
+      palette: { PAPER, INK, MUTED, HAIRLINE, GHOST, ACCENT, PEACH },
+    };
+    window.__figureReady = true;
+  </script>
+</body>
+
+</html>

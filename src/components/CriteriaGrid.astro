@@ -1,32 +1,65 @@
 ---
 /**
- * The working criteria as four numbered cards, one per `PRINCIPLES` entry.
+ * How he works: one row per stage, naming what the client holds when the stage
+ * closes. A rule separates the rows instead of a box per item, so the block
+ * reads as a document rather than as a generic numbered-process row.
  */
-import { CRITERIA } from "../data/home";
+import { CRITERIA, CRITERIA_CASE } from "../data/home";
 ---
 
 <section id="home-criteria" class="section criteria-section" aria-labelledby="home-criteria-title">
   <div id="home-criteria-head" class="criteria-head">
-    <h2 id="home-criteria-title" class="criteria-title">No sigo un proceso. Sigo un criterio.</h2>
-    <span id="home-criteria-meta" class="section-meta">{CRITERIA.length} principios</span>
+    <h2 id="home-criteria-title" class="criteria-title">Cómo trabajo, y qué te queda en cada etapa.</h2>
+    <span id="home-criteria-meta" class="section-meta">{CRITERIA.length} etapas</span>
   </div>
   <p id="home-criteria-lede" class="criteria-lede">
-    Cuatro cosas que no cambian, sea cual sea el proyecto: del primer requisito
-    a la decisión que lo sostiene.
+    Cuatro etapas, ninguna decorativa: al cerrar cada una hay algo que puedes leer,
+    discutir o ejecutar antes de seguir.
   </p>
   <ol id="home-criteria-grid" class="criteria-grid">
     {
       CRITERIA.map((item, i) => (
-        <li id={`home-criteria-item-${i}`} class="criteria-card">
-          <span id={`home-criteria-num-${i}`} class="criteria-num">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <h3 id={`home-criteria-card-title-${i}`} class="criteria-card-title">{item.title}</h3>
-          <p id={`home-criteria-card-body-${i}`} class="criteria-card-body">{item.body}</p>
+        <li id={`home-criteria-item-${i}`} class="criteria-row">
+          <p id={`home-criteria-stage-${i}`} class="criteria-stage">
+            <span id={`home-criteria-num-${i}`} class="criteria-num">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span id={`home-criteria-stage-name-${i}`} class="criteria-stage-name">{item.stage}</span>
+          </p>
+          <div id={`home-criteria-entry-${i}`} class="criteria-entry">
+            <h3 id={`home-criteria-card-title-${i}`} class="criteria-card-title">{item.title}</h3>
+            <p id={`home-criteria-card-body-${i}`} class="criteria-card-body">{item.body}</p>
+            <p id={`home-criteria-deliverable-${i}`} class="criteria-deliverable">
+              <span id={`home-criteria-deliverable-label-${i}`} class="criteria-deliverable-label">
+                Entregable
+              </span>
+              <span id={`home-criteria-deliverable-text-${i}`} class="criteria-deliverable-text">
+                {item.deliverable}
+              </span>
+            </p>
+          </div>
         </li>
       ))
     }
   </ol>
+  <p id="home-criteria-case" class="criteria-case">
+    <span id="home-criteria-case-label" class="criteria-case-label">{CRITERIA_CASE.label}</span>
+    <span id="home-criteria-case-text" class="criteria-case-text">{CRITERIA_CASE.body}</span>
+    <a id="home-criteria-case-link" class="criteria-case-link" href={CRITERIA_CASE.href}>
+      {CRITERIA_CASE.linkLabel}
+    </a>
+  </p>
+  <figure id="home-criteria-figure" class="criteria-figure">
+    <img
+      id="home-criteria-figure-img"
+      src="/figures/embudo-experimentos.webp"
+      alt="Embudo de experimentos: de 10 experimentos, 5 pasan mi criterio, 2 o 3 llegan a un grupo pequeño y 1 llega a un test A/B."
+      width="1280"
+      height="860"
+      loading="lazy"
+      decoding="async"
+    />
+  </figure>
 </section>
 
 <style>
@@ -39,7 +72,7 @@ import { CRITERIA } from "../data/home";
   }
 
   .criteria-title {
-    max-inline-size: 22ch;
+    max-inline-size: 26ch;
     font-family: var(--font-display);
     font-size: clamp(1.9rem, 4.2vw, 3rem);
     font-weight: 400;
@@ -61,42 +94,60 @@ import { CRITERIA } from "../data/home";
 
   .criteria-grid {
     display: grid;
-    gap: 1rem;
+    border-block-start: 1px solid var(--color-border);
   }
 
-  @media (min-width: 640px) {
-    .criteria-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .criteria-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  .criteria-card {
+  .criteria-row {
     display: grid;
-    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem 2.5rem;
+    padding-block: 1.35rem 1.45rem;
+    border-block-end: 1px solid var(--color-border-subtle);
+  }
+
+  @media (min-width: 768px) {
+    .criteria-row {
+      grid-template-columns: 10.5rem minmax(0, 1fr);
+    }
+
+    .criteria-stage {
+      padding-block-start: 0.2rem;
+    }
+  }
+
+  .criteria-stage {
+    display: flex;
+    align-items: baseline;
     gap: 0.6rem;
-    padding: 1.35rem 1.4rem 1.5rem;
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--color-ink-faint);
   }
 
   .criteria-num {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    line-height: 1;
     color: var(--color-sage);
+  }
+
+  .criteria-stage-name {
+    color: var(--color-ink-muted);
+  }
+
+  .criteria-entry {
+    display: grid;
+    gap: 0.45rem;
+    max-inline-size: 46rem;
   }
 
   .criteria-card-title {
     font-family: var(--font-display);
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     font-weight: 500;
     line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
     color: var(--color-ink);
   }
 
@@ -104,5 +155,110 @@ import { CRITERIA } from "../data/home";
     font-size: 0.8125rem;
     line-height: 1.7;
     color: var(--color-ink-muted);
+  }
+
+  .criteria-deliverable {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.6rem;
+    margin-block-start: 0.15rem;
+    padding-inline-start: 0.8rem;
+    border-inline-start: 2px solid var(--color-sage);
+  }
+
+  .criteria-deliverable-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--color-sage);
+  }
+
+  .criteria-deliverable-text {
+    flex: 1 1 12rem;
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--color-ink);
+  }
+
+  .criteria-case {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.7rem;
+    margin-block-start: 1.35rem;
+    max-inline-size: 52rem;
+  }
+
+  .criteria-case-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.5;
+    color: var(--color-ink-faint);
+  }
+
+  .criteria-case-text {
+    flex: 1 1 16rem;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--color-ink-muted);
+    text-wrap: pretty;
+  }
+
+  .criteria-case-link {
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-sage);
+    text-underline-offset: 0.2em;
+  }
+
+  .criteria-case-link::after {
+    content: " →";
+    text-decoration: none;
+  }
+
+  .criteria-case-link:hover {
+    color: var(--color-ink-hover);
+    text-decoration-color: currentColor;
+  }
+
+  .criteria-figure {
+    margin-block: 1.75rem 0;
+    max-inline-size: 46rem;
+  }
+
+  .criteria-figure img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  /* Sits in the same column as the stage text, so the plate keeps the row rhythm. */
+  @media (min-width: 768px) {
+    .criteria-figure {
+      margin-inline-start: 13rem;
+    }
+  }
+
+  /* The labels are drawn at a fixed size, so below the phone breakpoint the
+     figure stops shrinking and scrolls sideways, as the architecture diagrams do. */
+  @media (max-width: 639px) {
+    .criteria-figure {
+      overflow-x: auto;
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 8px;
+    }
+
+    .criteria-figure img {
+      inline-size: auto;
+      min-inline-size: 34rem;
+    }
   }
 </style>
