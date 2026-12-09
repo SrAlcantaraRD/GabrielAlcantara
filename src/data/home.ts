@@ -101,31 +101,64 @@ export const TOOLKIT: ColumnGroup[] = [
 	},
 ];
 
-const CRITERIA_STAGES = [
+interface CriterionFigure {
+	src: string;
+	alt: string;
+	width: number;
+	height: number;
+}
+
+interface Criterion {
+	stage: string;
+	title: string;
+	body?: string;
+	extra?: string;
+	deliverable: string;
+	figure?: CriterionFigure;
+}
+
+const CRITERIA_STAGES: Criterion[] = [
 	{
-		stage: "Requisito",
-		title: "Busco entender las necesidades de negocio",
-		body: "Y si he de decir «ESO NO ES un problema prioritario», lo digo y lo explico con números: afecta al 3% de los usuarios, pero X afecta al 1%, que es el 5% de la facturación.",
-		deliverable: "Soluciones y caminos plausibles.",
+		stage: "Entiendo",
+		title: "Busco comprender los requisitos de negocio",
+		deliverable: "Explicar el problema de una forma simple.",
+		figure: {
+			src: "/figures/recorrido-equipo-nuevo.webp",
+			alt: "Una mesa con un pastel, etiquetado problemas, y una puerta abierta: la línea de perspectivas sale por la puerta y la curva terracota de soluciones vuelve a entrar y apunta a la mesa.",
+			width: 1280,
+			height: 860,
+		},
 	},
 	{
-		stage: "Opciones",
-		title: "Propongo alternativas y explico sus costes, compromisos y expectativas.",
-		body: "Por lo general son varias las soluciones, y me gusta integrar el pensamiento de los más alejados al problema: son nuevas perspectivas.",
-		deliverable:
-			"Dos o tres caminos con lo que gana y lo que cuesta cada uno, y el que recomiendo. Ahora, con LaIA (así llamo a la IA), se pueden hacer 10 experimentos.",
+		stage: "Propongo",
+		title: "Propongo alternativas típicas y alocadas",
+		extra: "Con LaIA, además, se pueden plantear hasta 10 experimentos.",
+		deliverable: "Soluciones simples y caminos plausibles.",
+		figure: {
+			src: "/figures/embudo-experimentos.webp",
+			alt: "Embudo de experimentos: 10 experimentos, 5 pasan mi criterio, 2 o 3 siguen en pruebas en grupo y 1 llega a un test A/B.",
+			width: 1280,
+			height: 860,
+		},
 	},
 	{
-		stage: "Decisión",
-		title: "Decisiones, límites, compromiso y resultados",
-		body: "Buscamos el número y el impacto en negocio: si no se mide el antes, no se puede decir el después ni valorarlo.",
+		stage: "Decido",
+		title: "Decisiones, límites, compromiso y resultados.",
+		body: "Me gusta trabajar midiendo el impacto en negocio, el antes y el después. Aun así, puedo avanzar a ciegas conociendo el destino o hacia donde se quiere avanzar: explorando, decidiendo y reportando para alcanzar el objetivo.",
+		extra: "Me siento cómodo con la incertidumbre y los cambios bruscos, la típica sombra de guerra del AEO.",
 		deliverable: "La decisión con el número y el impacto esperado.",
+		figure: {
+			src: "/figures/sombra-de-guerra.webp",
+			alt: "Un mapa explorado rodeado de niebla: los árboles son lo último que se vio y, dentro de un círculo terracota discontinuo, el oro que se ve ahora.",
+			width: 1280,
+			height: 860,
+		},
 	},
 	{
-		stage: "Verificación",
-		title: "Pruebas A/B partiendo de sandboxes al entorno real.",
+		stage: "Verifico",
+		title: "Pruebas A/B que van desde sandboxes hasta el entorno real.",
 		body: "Las pruebas corren contra la carretilla, el PLC y el lector RFID: un mock no dice si el almacén aguanta el turno.",
-		deliverable: "El número medido: el impacto contra el esperado.",
+		deliverable: "El número medido: el impacto real frente al esperado.",
 	},
 ];
 

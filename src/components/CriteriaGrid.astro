@@ -2,14 +2,16 @@
 /**
  * How he works: one row per stage, naming what the client holds when the stage
  * closes. A rule separates the rows instead of a box per item, so the block
- * reads as a document rather than as a generic numbered-process row.
+ * reads as a document rather than as a generic numbered-process row. A stage
+ * can carry its own figure when the drawing explains the step better than the
+ * text does.
  */
 import { CRITERIA, CRITERIA_CASE } from "../data/home";
 ---
 
 <section id="home-criteria" class="section criteria-section" aria-labelledby="home-criteria-title">
   <div id="home-criteria-head" class="criteria-head">
-    <h2 id="home-criteria-title" class="criteria-title">Cómo trabajo, y qué te queda en cada etapa.</h2>
+    <h2 id="home-criteria-title" class="criteria-title">Cómo trabajo</h2>
     <span id="home-criteria-meta" class="section-meta">{CRITERIA.length} etapas</span>
   </div>
   <p id="home-criteria-lede" class="criteria-lede">
@@ -28,15 +30,30 @@ import { CRITERIA, CRITERIA_CASE } from "../data/home";
           </p>
           <div id={`home-criteria-entry-${i}`} class="criteria-entry">
             <h3 id={`home-criteria-card-title-${i}`} class="criteria-card-title">{item.title}</h3>
-            <p id={`home-criteria-card-body-${i}`} class="criteria-card-body">{item.body}</p>
+            {item.body && (
+              <p id={`home-criteria-card-body-${i}`} class="criteria-card-body">{item.body}</p>
+            )}
+            {item.extra && (
+              <p id={`home-criteria-extra-${i}`} class="criteria-extra">{item.extra}</p>
+            )}
             <p id={`home-criteria-deliverable-${i}`} class="criteria-deliverable">
-              <span id={`home-criteria-deliverable-label-${i}`} class="criteria-deliverable-label">
-                Entregable
-              </span>
               <span id={`home-criteria-deliverable-text-${i}`} class="criteria-deliverable-text">
                 {item.deliverable}
               </span>
             </p>
+            {item.figure && (
+              <figure id={`home-criteria-figure-${i}`} class="criteria-figure">
+                <img
+                  id={`home-criteria-figure-img-${i}`}
+                  src={item.figure.src}
+                  alt={item.figure.alt}
+                  width={item.figure.width}
+                  height={item.figure.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            )}
           </div>
         </li>
       ))
@@ -49,17 +66,6 @@ import { CRITERIA, CRITERIA_CASE } from "../data/home";
       {CRITERIA_CASE.linkLabel}
     </a>
   </p>
-  <figure id="home-criteria-figure" class="criteria-figure">
-    <img
-      id="home-criteria-figure-img"
-      src="/figures/embudo-experimentos.webp"
-      alt="Embudo de experimentos: de 10 experimentos, 5 pasan mi criterio, 2 o 3 llegan a un grupo pequeño y 1 llega a un test A/B."
-      width="1280"
-      height="860"
-      loading="lazy"
-      decoding="async"
-    />
-  </figure>
 </section>
 
 <style>
@@ -132,7 +138,7 @@ import { CRITERIA, CRITERIA_CASE } from "../data/home";
   }
 
   .criteria-stage-name {
-    color: var(--color-ink-muted);
+    color: var(--color-ink);
   }
 
   .criteria-entry {
@@ -151,7 +157,8 @@ import { CRITERIA, CRITERIA_CASE } from "../data/home";
     color: var(--color-ink);
   }
 
-  .criteria-card-body {
+  .criteria-card-body,
+  .criteria-extra {
     font-size: 0.8125rem;
     line-height: 1.7;
     color: var(--color-ink-muted);
@@ -167,20 +174,37 @@ import { CRITERIA, CRITERIA_CASE } from "../data/home";
     border-inline-start: 2px solid var(--color-sage);
   }
 
-  .criteria-deliverable-label {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    line-height: 1.5;
-    color: var(--color-sage);
-  }
-
   .criteria-deliverable-text {
     flex: 1 1 12rem;
     font-size: 0.8125rem;
     line-height: 1.65;
     color: var(--color-ink);
+  }
+
+  .criteria-figure {
+    margin-block: 0.85rem 0;
+    max-inline-size: 40rem;
+  }
+
+  .criteria-figure img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  /* The labels are drawn at a fixed size, so below the phone breakpoint the
+     figure stops shrinking and scrolls sideways, as the architecture diagrams do. */
+  @media (max-width: 639px) {
+    .criteria-figure {
+      overflow-x: auto;
+      border: 1px solid var(--color-border-subtle);
+      border-radius: 8px;
+    }
+
+    .criteria-figure img {
+      inline-size: auto;
+      min-inline-size: 34rem;
+    }
   }
 
   .criteria-case {
@@ -227,38 +251,5 @@ import { CRITERIA, CRITERIA_CASE } from "../data/home";
   .criteria-case-link:hover {
     color: var(--color-ink-hover);
     text-decoration-color: currentColor;
-  }
-
-  .criteria-figure {
-    margin-block: 1.75rem 0;
-    max-inline-size: 46rem;
-  }
-
-  .criteria-figure img {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-  }
-
-  /* Sits in the same column as the stage text, so the plate keeps the row rhythm. */
-  @media (min-width: 768px) {
-    .criteria-figure {
-      margin-inline-start: 13rem;
-    }
-  }
-
-  /* The labels are drawn at a fixed size, so below the phone breakpoint the
-     figure stops shrinking and scrolls sideways, as the architecture diagrams do. */
-  @media (max-width: 639px) {
-    .criteria-figure {
-      overflow-x: auto;
-      border: 1px solid var(--color-border-subtle);
-      border-radius: 8px;
-    }
-
-    .criteria-figure img {
-      inline-size: auto;
-      min-inline-size: 34rem;
-    }
   }
 </style>
