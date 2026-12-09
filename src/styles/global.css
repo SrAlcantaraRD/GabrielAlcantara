@@ -37,10 +37,10 @@
 	   own sheet. */
 	--card-surface: light-dark(color-mix(in srgb, #fff 72%, transparent), #242424);
 
-	/* The display family of the owner's Pachanga site; the UI keeps Jakarta Sans.
-	   Google Sans Flex ships no italic, so display text stays upright. */
+	/* Titles carry the character; the neutral sans stays in running text.
+	   Space Grotesk ships no italic here, so display text stays upright. */
 	--font-display:
-		"Google Sans Flex Variable", ui-sans-serif, system-ui, -apple-system,
+		"Space Grotesk Variable", ui-sans-serif, system-ui, -apple-system,
 		sans-serif;
 	--font-sans:
 		"Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system,
@@ -472,7 +472,7 @@ svg {
 .page-head .lede,
 .lede {
 	max-inline-size: 44rem;
-	font-family: var(--font-display);
+	font-family: var(--font-sans);
 	font-size: clamp(1.05rem, 2.2vw, 1.3rem);
 	font-weight: 400;
 	line-height: 1.55;
