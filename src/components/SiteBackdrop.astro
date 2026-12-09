@@ -1,22 +1,17 @@
 ---
 /**
- * The dot-grid paper and the pointer: two fixed decorative layers behind the
- * content, and a dot that replaces the system cursor on fine pointers.
+ * The pointer: a dot that replaces the system cursor on fine pointers.
  *
- * Everything is decorative and `pointer-events: none`; no content depends on
- * it. The cursor only replaces the system one after the script has run and only
- * where a real pointer exists, so a touch device (or a failed script) keeps the
- * native behaviour.
+ * It is decorative and `pointer-events: none`; no content depends on it. The
+ * cursor only replaces the system one after the script has run and only where a
+ * real pointer exists, so a touch device (or a failed script) keeps the native
+ * behaviour.
  *
- * The highlight is a mask over a second dot grid, moved through two custom
- * properties on <html>, so a single rAF-throttled pointermove drives all three
- * layers without touching the DOM.
+ * The dot is positioned through two custom properties on <html>, so a single
+ * rAF-throttled pointermove moves it without touching the DOM.
  */
 ---
 
-<div id="site-backdrop" class="backdrop" aria-hidden="true"></div>
-<div id="site-backdrop-highlight" class="backdrop-highlight" aria-hidden="true"></div>
-<div id="site-backdrop-glow" class="backdrop-glow" aria-hidden="true"></div>
 <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
 
 <script>
@@ -99,71 +94,6 @@
 </script>
 
 <style>
-  .backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: -3;
-    background-image: radial-gradient(
-      circle,
-      var(--color-ink-faint) 1px,
-      transparent 1.4px
-    );
-    background-size: 26px 26px;
-    opacity: 0.16;
-    pointer-events: none;
-  }
-
-  .backdrop-highlight {
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background-image: radial-gradient(
-      circle,
-      var(--color-sage) 1px,
-      transparent 1.4px
-    );
-    background-size: 26px 26px;
-    opacity: 0.55;
-    pointer-events: none;
-    -webkit-mask-image: radial-gradient(
-      circle 180px at var(--cursor-x, -400px) var(--cursor-y, -400px),
-      #000 0%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      circle 180px at var(--cursor-x, -400px) var(--cursor-y, -400px),
-      #000 0%,
-      transparent 100%
-    );
-    /* Without an explicit size the mask resolves to the gradient's intrinsic
-       box, so the halo lands in a corner and never under the pointer. */
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-  }
-
-  .backdrop-glow {
-    position: fixed;
-    inset-block-start: 0;
-    inset-inline-start: 0;
-    inline-size: 444px;
-    block-size: 444px;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      var(--color-sage) 0%,
-      color-mix(in oklab, var(--color-sage) 55%, transparent) 42%,
-      transparent 74%
-    );
-    filter: blur(44px);
-    opacity: 0.34;
-    pointer-events: none;
-    z-index: -1;
-    translate: var(--cursor-x, -900px) var(--cursor-y, -900px);
-    transform: translate(-50%, -50%);
-  }
-
   .cursor-dot {
     display: none;
     position: fixed;
@@ -209,9 +139,6 @@
   }
 
   @media print {
-    .backdrop,
-    .backdrop-highlight,
-    .backdrop-glow,
     .cursor-dot {
       display: none;
     }
